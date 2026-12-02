@@ -1,6 +1,0 @@
-- [Alpine](/in-action/os-image/alpine.md)
-- [BusyBox](/in-action/os-image/busybox.md)
-- [Inheritance](/week-4/inheritance.md)
-- [Encapsulation](/week-4/encapsulation.md)
-- [Super and Sub Classes](/week-4/keyword_super.md)
-- [Armstrong Numbers](/week-4/armstrong_numbers.md)
