@@ -17,7 +17,7 @@ description: 列出沙箱策略
 
 使用 --wide 显示详细的规则级表格，包括单独的 POLICY、POLICY_ID、RULE 和 RULE_ID 列以及资源、状态和规则元数据。RULE_ID 是 "sbx policy rm network --id" 接受的标识符（仅限本地规则）。使用 --json 获取过滤的守护进程响应。
 
-当远程治理活动时，默认隐藏非活动策略规则。使用 --include-inactive 显示非活动规则以进行故障排除。使用 "sbx policy inspect <policy-or-rule>" 获取所选策略或规则的完整详情。
+当远程治理活动时，默认隐藏非活动策略规则。使用 --include-inactive 显示非活动规则以进行故障排除。使用 "sbx policy inspect &lt;policy-or-rule>" 获取所选策略或规则的完整详情。
 
 使用 --cloud：
 列出云网络策略的默认模式、允许和拒绝模式以及 HTTP 规则。

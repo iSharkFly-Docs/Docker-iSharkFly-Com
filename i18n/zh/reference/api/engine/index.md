@@ -9,7 +9,7 @@ Docker 提供了一个用于与 Docker 守护进程交互的 API（称为 Docker
 
 有关 Docker Engine SDK 的信息，请参阅[使用 Docker Engine SDK 进行开发](/reference/api/engine/sdk/)。
 
-Docker Engine API 是一个 RESTful API，可以通过 HTTP 客户端访问，例如 \`wget\` 或 \`curl\`，或者大多数现代编程语言中包含的 HTTP 库。
+Docker Engine API 是一个 RESTful API，可以通过 HTTP 客户端访问，例如 `wget` 或 `curl`，或者大多数现代编程语言中包含的 HTTP 库。
 
 ## 查看 API 参考
 
@@ -31,9 +31,9 @@ Docker Engine API 是一个 RESTful API，可以通过 HTTP 客户端访问，�
 
 当添加新功能时，会发布新版本的 API。Docker API 是向后兼容的，因此除非您需要利用新功能，否则无需更新使用 API 的代码。
 
-要查看 Docker 守护进程和客户端支持的最高和最低 API 版本，请使用 \`docker version\`：
+要查看 Docker 守护进程和客户端支持的最高和最低 API 版本，请使用 `docker version`：
 
-\`\`\`console
+```console
 $ docker version
 Client: Docker Engine - Community
  Version:           29.10.1
@@ -45,22 +45,22 @@ Server: Docker Engine - Community
   Version:          29.10.1
   API version:      1.57 (minimum version 1.40)
   ...
-\`\`\`
+```
 
 您可以通过以下任何方式指定要使用的 API 版本：
 
 - 使用 SDK 时，请使用最新版本。至少使用包含您需要的功能的 API 版本。
-- 直接使用 \`curl\` 时，将版本指定为 URL 的第一部分。例如，如果端点是 \`/containers/\`，您可以使用 \`/v1.57/containers/\`。
-- 要强制 Docker CLI 或 Docker Engine SDK 使用比 \`docker version\` 报告的版本更旧的 API 版本，请将环境变量 \`DOCKER_API_VERSION\` 设置为正确的版本。这在 Linux、Windows 和 macOS 客户端上都有效。
+- 直接使用 `curl` 时，将版本指定为 URL 的第一部分。例如，如果端点是 `/containers/`，您可以使用 `/v1.57/containers/`。
+- 要强制 Docker CLI 或 Docker Engine SDK 使用比 `docker version` 报告的版本更旧的 API 版本，请将环境变量 `DOCKER_API_VERSION` 设置为正确的版本。这在 Linux、Windows 和 macOS 客户端上都有效。
 
-  \`\`\`console
+  ```console
   $ DOCKER_API_VERSION=1.56
-  \`\`\`
+  ```
 
   当设置了环境变量时，即使 Docker 守护进程支持更新的版本，也会使用该版本的 API。此环境变量会禁用 API 版本协商，因此只有在必须使用特定版本的 API 或用于调试目的时才应使用它。
 
 - Docker Go SDK 允许您启用 API 版本协商，自动选择客户端和正在使用的 Docker Engine 都支持的 API 版本。
-- 对于 SDK，您还可以通过程序将 API 版本作为参数指定给 \`client\` 对象。请参阅 [Go 构造函数](https://pkg.go.dev/github.com/docker/docker/client#NewClientWithOpts)或 [Python SDK 的 \`client\` 文档](https://docker-py.readthedocs.io/en/stable/client.html)。
+- 对于 SDK，您还可以通过程序将 API 版本作为参数指定给 `client` 对象。请参阅 [Go 构造函数](https://pkg.go.dev/github.com/docker/docker/client#NewClientWithOpts)或 [Python SDK 的 `client` 文档](https://docker-py.readthedocs.io/en/stable/client.html)。
 
 ### 最低 API 版本
 
