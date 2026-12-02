@@ -1,0 +1,47 @@
+---
+title: sbx port ls
+description: List published ports
+---
+
+# sbx port ls
+
+**Description:** List published ports
+
+**Usage:** `sbx port ls SANDBOX [flags]`
+
+## Description
+
+List the published ports of a sandbox.
+
+A sandbox keeps its published ports while it is stopped and binds them again
+when it next starts. Ports that are kept but not bound, such as every port of
+a stopped sandbox, are listed as inactive. An inactive port whose host
+address or host port is chosen when it is bound shows none until then.
+
+With --cloud:
+List the exposed ports of a cloud sandbox given by ID (sbx_*) or name, each
+with its publicly reachable URL.
+
+## Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--format` |  | Output format: table, json or yaml |
+| `--json` |  | Output in JSON format |
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+sbx port ls my-sandbox
+
+# Machine-readable output
+sbx port ls my-sandbox --format json
+```

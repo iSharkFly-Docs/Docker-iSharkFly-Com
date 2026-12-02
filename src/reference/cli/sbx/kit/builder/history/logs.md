@@ -1,0 +1,30 @@
+---
+title: sbx kit builder history logs
+description: Show a kit build's logs
+---
+
+# sbx kit builder history logs
+
+**Description:** Show a kit build's logs
+
+**Usage:** `sbx kit builder history logs [ARGS...] [flags]`
+
+> [!NOTE]
+> **Experimental**
+>
+> This command is experimental. Experimental features are intended for testing and feedback as their functionality or design may change between releases without warning or can be removed entirely in a future release.
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+sbx kit builder history logs
+sbx kit builder history logs 3b6l9x
+```
