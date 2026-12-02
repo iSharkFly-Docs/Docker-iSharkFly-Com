@@ -101,20 +101,25 @@ pipeline {
                             return
                         }
 
-                        // PR 或其他分支：上传 Preview Version，不影响线上流量
+                        // PR 或其他分支：创建/更新 Worker Preview，不影响线上流量
+                        // 访问地址：https://<previewName>.docker.sharkdat.com
+                        //          https://<previewName>-docker-isharkfly-com.huyuchengus.workers.dev
                         def branchArg = env.CHANGE_ID
                             ? "pr-${env.CHANGE_ID}"
                             : env.BRANCH_NAME
 
-                        def previewAlias = branchArg
+                        // 转成合法的 DNS 标签：小写、只含 a-z0-9-，并限制长度
+                        // （<deployment-id>-<previewName> 也要放进一个 63 字符的子域名标签里）
+                        def previewName = branchArg
                             .toLowerCase()
                             .replaceAll(/[^a-z0-9-]+/, '-')
                             .replaceAll(/^-+|-+$/, '')
+                        previewName = previewName.take(40).replaceAll(/-+$/, '')
 
                         // 打印当前 token 所属账号，便于排查 "Worker does not yet exist"（通常是账号不对）
                         sh "${env.WRANGLER} whoami"
 
-                        // versions upload 要求 Worker 已存在；首次构建时先 deploy 一次创建 Worker
+                        // Preview 挂在已有 Worker 下；首次构建时先 deploy 一次创建 Worker
                         def workerExists = sh(
                             script: "${env.WRANGLER} deployments list --config ${env.WRANGLER_CONFIG} --env=\"\" > /dev/null 2>&1",
                             returnStatus: true
@@ -127,11 +132,16 @@ pipeline {
                             """
                         }
 
+                        // 用新版 Previews（需要 wrangler >= 4.135.0），才会出现在自定义预览域名 docker.sharkdat.com 下。
+                        // Jenkins 检出的是 detached HEAD，无法自动识别分支，所以必须显式传 --name。
                         sh """
-                            ${env.WRANGLER} versions upload --config ${env.WRANGLER_CONFIG} --env="" \
-                              --preview-alias '${previewAlias}' \
-                              --message 'Jenkins ${env.JOB_NAME} #${env.BUILD_NUMBER}'
+                            ${env.WRANGLER} preview --config ${env.WRANGLER_CONFIG} \
+                              --name '${previewName}' \
+                              --message '${deployMsg}' \
+                              --tag '${shortSha}'
                         """
+
+                        echo "Preview URL: https://${previewName}.docker.sharkdat.com"
                     }
                 }
             }
