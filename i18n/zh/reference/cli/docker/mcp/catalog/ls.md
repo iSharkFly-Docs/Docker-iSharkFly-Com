@@ -1,17 +1,5 @@
 ---
-title: # docker mcp catalog ls
-
-列出目录中的所有 MCP 服务器
-
-### 用法
-
-```
-docker mcp catalog ls
-```
-
-### 描述
-
-列出目录中的所有 MCP 服务器
+title: docker mcp catalog ls
 description: 列出所有已配置的目录
 ---
 

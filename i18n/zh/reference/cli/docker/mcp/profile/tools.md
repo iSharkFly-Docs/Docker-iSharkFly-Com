@@ -1,5 +1,5 @@
 ---
-title: # docker mcp 配置文件工具
+title: docker mcp profile tools
 description: 管理配置文件中服务器的工具允许列表
 ---
 

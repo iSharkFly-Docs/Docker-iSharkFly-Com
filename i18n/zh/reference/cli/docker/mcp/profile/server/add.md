@@ -1,25 +1,5 @@
 ---
-title: # docker mcp profile server add
-
-向配置文件添加服务器
-
-### 用法
-
-```
-docker mcp profile server add [OPTIONS] PROFILE SERVER
-```
-
-### 描述
-
-将服务器添加到指定的配置文件中。
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `--arg` | | 要传递给服务器的参数 |
-| `--command` | | 启动服务器的命令 |
-| `--env` | | 要为服务器设置的环境变量 |
+title: docker mcp profile server add
 description: 将 MCP 服务器添加到配置文件
 ---
 

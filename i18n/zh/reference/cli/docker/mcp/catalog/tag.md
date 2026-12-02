@@ -1,17 +1,5 @@
 ---
-title: # docker mcp catalog tag
-
-由于您只提供了标题 "docker mcp catalog tag"，这是一个命令标题，通常在技术文档中会保持原样或按照以下方式处理：
-
-如果这是完整的待翻译内容，翻译如下：
-
----
-
-docker mcp catalog tag
-
----
-
-**说明**：Docker 命令本身通常不翻译，保持原文。如果您有该命令的完整文档内容（包括描述、用法、选项等），请提供完整内容以便进行准确翻译。
+title: docker mcp catalog tag
 description: 创建目录的标记副本
 ---
 

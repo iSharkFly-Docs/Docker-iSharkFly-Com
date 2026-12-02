@@ -1,13 +1,5 @@
 ---
-title: # docker mcp feature enable
-
-**说明**：在 MCP 上启用功能
-
-**用法**：`docker mcp feature enable FEATURE`
-
-## 说明
-
-在 MCP 上启用功能
+title: docker mcp feature enable
 description: 启用实验性功能
 ---
 

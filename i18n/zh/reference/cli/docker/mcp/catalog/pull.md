@@ -1,17 +1,5 @@
 ---
-title: # docker mcp catalog pull
-
-从注册表拉取 MCP 目录
-
-### 使用说明
-
-```
-docker mcp catalog pull CATALOG
-```
-
-### 描述
-
-从注册表拉取 MCP 目录
+title: docker mcp catalog pull
 description: 从 OCI 镜像仓库拉取目录
 ---
 

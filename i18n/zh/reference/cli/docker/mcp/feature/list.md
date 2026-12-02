@@ -1,7 +1,5 @@
 ---
-title: # docker mcp feature list
-
-列出 MCP 功能
+title: docker mcp feature list
 description: 列出所有可用的功能及其状态
 ---
 

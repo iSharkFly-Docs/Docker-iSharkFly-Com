@@ -1,7 +1,5 @@
 ---
-title: # docker mcp secret rm
-
-docker mcp secret rm
+title: docker mcp secret rm
 description: 从本地操作系统密钥链中移除密钥
 ---
 

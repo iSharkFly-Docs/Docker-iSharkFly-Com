@@ -1,23 +1,5 @@
 ---
-title: # docker mcp catalog rm
-
-从目录中移除 MCP 服务器
-
-### 用法
-
-```
-docker mcp catalog rm SERVER_NAME
-```
-
-### 描述
-
-从目录中移除 MCP 服务器。这不会卸载服务器，只是从目录中移除配置。
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `-f`, `--force` |  | 强制移除服务器 |
+title: docker mcp catalog rm
 description: 移除目录
 ---
 

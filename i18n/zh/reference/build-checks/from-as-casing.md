@@ -1,6 +1,6 @@
 ---
 title: FromAsCasing
-description: 'as' 关键字应与 'from' 关键字的大小写匹配
+description: "'as' 关键字应与 'from' 关键字的大小写匹配"
 ---
 
 # FromAsCasing

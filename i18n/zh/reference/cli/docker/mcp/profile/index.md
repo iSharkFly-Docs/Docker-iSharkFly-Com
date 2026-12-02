@@ -1,17 +1,5 @@
 ---
-title: # docker mcp profile
-
-由于您只提供了标题"docker mcp profile"，这是一个命令或功能名称，通常在技术文档中这类标题会保持原文不变，或者根据上下文进行适当的翻译。
-
-如果需要翻译，建议翻译为：
-
-# docker mcp profile
-
-或者如果需要添加说明：
-
-# docker mcp profile
-
-**注意：** 由于"mcp"和"profile"在 Docker 上下文中是特定的技术术语，通常保持原文。如果您能提供完整的文档内容，我可以提供更准确和完整的翻译。
+title: docker mcp profile
 description: 管理配置文件
 ---
 

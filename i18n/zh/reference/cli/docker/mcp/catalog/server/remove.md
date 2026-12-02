@@ -1,23 +1,5 @@
 ---
-title: # docker mcp catalog server remove
-
-从 MCP 目录中移除服务器
-
-### 用法
-
-```
-docker mcp catalog server remove [OPTIONS] SERVER
-```
-
-### 描述
-
-从 MCP 目录中移除服务器
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `-c, --catalog` |  | 要移除服务器的目录名称 |
+title: docker mcp catalog server remove
 description: 从目录中移除 MCP 服务器
 ---
 

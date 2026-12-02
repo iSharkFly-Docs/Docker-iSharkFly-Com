@@ -1,24 +1,5 @@
 ---
-title: # docker mcp profile create
-
-创建新的配置文件
-
-### 用法
-
-```
-docker mcp profile create [OPTIONS] PROFILE
-```
-
-### 描述
-
-创建新的配置文件
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `--model` | | 要使用的模型 |
-| `--provider` | | 要使用的提供商 |
+title: docker mcp profile create
 description: 创建一个新的 MCP 服务器配置文件
 ---
 

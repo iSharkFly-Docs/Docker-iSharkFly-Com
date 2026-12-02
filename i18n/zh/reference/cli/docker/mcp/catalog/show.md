@@ -1,15 +1,5 @@
 ---
-title: # docker mcp catalog show
-
-**说明**：显示目录的详细信息
-
-**用法**：`docker mcp catalog show CATALOG`
-
-**别名**：`docker mcp catalog show`、`docker mcp catalog inspect`
-
-## 描述
-
-显示目录的详细信息
+title: docker mcp catalog show
 description: 显示目录
 ---
 

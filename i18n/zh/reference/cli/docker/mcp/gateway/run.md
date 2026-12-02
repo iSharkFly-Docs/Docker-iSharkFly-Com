@@ -1,34 +1,5 @@
 ---
-title: # docker mcp gateway run
-
-**描述：** 运行 MCP 网关
-
-**用法：**
-
-```
-docker mcp gateway run [OPTIONS] GATEWAY_NAME
-```
-
-**选项：**
-
-| 选项 | 默认值 | 描述 |
-|------|--------|------|
-| `-d, --detach` | | 在后台运行网关 |
-| `--rm` | | 网关退出时自动删除 |
-
-**示例：**
-
-运行一个 MCP 网关：
-
-```console
-$ docker mcp gateway run my-gateway
-```
-
-在后台运行网关：
-
-```console
-$ docker mcp gateway run --detach my-gateway
-```
+title: docker mcp gateway run
 description: 运行网关
 ---
 

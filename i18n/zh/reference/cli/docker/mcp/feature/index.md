@@ -1,7 +1,5 @@
 ---
 title: docker mcp feature
-
-(注：此标题中的 "mcp" 和 "feature" 作为 Docker 命令的一部分保持原文不变)
 description: 管理实验性功能
 ---
 

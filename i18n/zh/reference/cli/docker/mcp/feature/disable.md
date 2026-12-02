@@ -1,31 +1,5 @@
 ---
-title: # docker mcp feature disable
-
-**描述：**禁用 MCP 功能
-
-**用法：**
-
-```
-docker mcp feature disable FEATURE
-```
-
-**详细信息：**
-
-禁用指定的 MCP（Model Context Protocol，模型上下文协议）功能。
-
-**选项：**
-
-| 选项 | 默认值 | 描述 |
-|------|--------|------|
-| `-h, --help` | | 显示帮助信息 |
-
-**示例：**
-
-禁用名为 "example-feature" 的功能：
-
-```bash
-docker mcp feature disable example-feature
-```
+title: docker mcp feature disable
 description: 禁用实验性功能
 ---
 

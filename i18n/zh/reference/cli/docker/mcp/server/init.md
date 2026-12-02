@@ -1,23 +1,5 @@
 ---
-title: # docker mcp server init
-
-**用法**
-
-```
-docker mcp server init [OPTIONS] [TOOLBOX_PATH]
-```
-
-**描述**
-
-初始化一个模型上下文协议（MCP）服务器配置。
-
-此命令为 Docker 创建一个新的 MCP 服务器配置。如果未指定 `TOOLBOX_PATH`，它将尝试检测并使用 Claude Desktop、Zed 或 Windsurf 的配置文件。
-
-**选项**
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `-f`, `--force` |  | 强制覆盖现有的 Docker MCP 服务器配置 |
+title: docker mcp server init
 description: 初始化一个新的 MCP 服务器项目
 ---
 

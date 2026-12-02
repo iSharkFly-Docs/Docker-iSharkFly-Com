@@ -1,23 +1,5 @@
 ---
-title: # docker mcp catalog server add
-
-向 MCP 目录添加服务器
-
-### 用法
-
-```
-docker mcp catalog server add <server_name> <server_path>
-```
-
-### 描述
-
-向 MCP 目录添加服务器。服务器名称必须唯一。服务器路径必须是有效的本地路径。
-
-### 示例
-
-```console
-$ docker mcp catalog server add my-server /path/to/server
-```
+title: docker mcp catalog server add
 description: 将 MCP 服务器添加到目录
 ---
 

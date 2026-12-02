@@ -1,23 +1,5 @@
 ---
-title: # docker mcp profile server ls
-
-列出配置文件中的服务器
-
-### 用法
-
-```
-docker mcp profile server ls [OPTIONS] PROFILE
-```
-
-### 描述
-
-列出给定配置文件中的所有服务器
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `-q`, `--quiet` |  | 仅显示服务器名称 |
+title: docker mcp profile server ls
 description: 跨配置文件列出服务器
 ---
 

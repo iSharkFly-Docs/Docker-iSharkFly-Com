@@ -1,16 +1,5 @@
 ---
-title: # docker mcp catalog
-
-我需要查看完整的文档内容才能进行翻译。您只提供了标题 "docker mcp catalog"，但没有提供需要翻译的正文内容。
-
-请提供完整的文档内容，包括：
-- 命令说明
-- 使用语法
-- 选项参数
-- 示例
-- 其他相关说明
-
-这样我才能为您提供完整准确的翻译。
+title: docker mcp catalog
 description: 管理 MCP 服务器 OCI 目录
 ---
 

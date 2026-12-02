@@ -1,23 +1,5 @@
 ---
-title: # docker mcp profile server remove
-
-从配置文件中移除 MCP 服务器
-
-### 用法
-
-```
-docker mcp profile server remove [OPTIONS] PROFILE SERVER
-```
-
-### 描述
-
-从配置文件中移除 MCP 服务器
-
-### 选项
-
-| 选项 | 默认值 | 描述 |
-|:-----|:-------|:-----|
-| `-f`, `--force` |  | 强制移除服务器，即使配置文件不存在 |
+title: docker mcp profile server remove
 description: 从配置文件中移除 MCP 服务器
 ---
 

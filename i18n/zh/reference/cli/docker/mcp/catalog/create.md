@@ -1,21 +1,5 @@
 ---
-title: # docker mcp catalog create
-
-**描述**
-
-创建目录
-
-**用法**
-
-```
-docker mcp catalog create [OPTIONS] CATALOG
-```
-
-**选项**
-
-| 选项 | 默认值 | 描述 |
-|------|--------|------|
-| `--description` | | 目录描述 |
+title: docker mcp catalog create
 description: 从配置文件、旧版目录或社区注册表创建新目录
 ---
 

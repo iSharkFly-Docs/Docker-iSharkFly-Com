@@ -1,21 +1,5 @@
 ---
-title: # docker mcp profile server
-
-**说明**：创建 MCP 服务器配置文件
-
-**用法**：`docker mcp profile server [OPTIONS] COMMAND`
-
-## 描述
-
-创建 MCP 服务器配置文件
-
-## 子命令
-
-| 命令 | 说明 |
-|:-----|:-----|
-| [`add`](add.md) | 向配置文件添加服务器 |
-| [`ls`](ls.md) | 列出配置文件中的服务器 |
-| [`rm`](rm.md) | 从配置文件移除服务器 |
+title: docker mcp profile server
 description: 在配置文件中管理服务器
 ---
 

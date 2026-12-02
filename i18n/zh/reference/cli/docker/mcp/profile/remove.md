@@ -1,7 +1,5 @@
 ---
-title: # docker mcp profile remove
-
-docker mcp profile remove
+title: docker mcp profile remove
 description: 移除配置文件
 ---
 
