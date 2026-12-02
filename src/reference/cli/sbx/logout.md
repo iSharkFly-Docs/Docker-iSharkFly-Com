@@ -1,0 +1,33 @@
+---
+title: sbx logout
+description: Stop running local sandboxes and sign out of Docker
+---
+
+# sbx logout
+
+**Description:** Stop running local sandboxes and sign out of Docker
+
+**Usage:** `sbx logout [flags]`
+
+## Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-y`, `--yes` |  | Skip confirmation prompt |
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+sbx logout
+
+# Skip the confirmation prompt
+sbx logout --yes
+```

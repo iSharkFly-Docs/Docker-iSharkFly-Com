@@ -1,0 +1,38 @@
+---
+title: sbx diagnose
+description: Diagnose common issues with your sbx installation
+---
+
+# sbx diagnose
+
+**Description:** Diagnose common issues with your sbx installation
+
+**Usage:** `sbx diagnose [flags]`
+
+## Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--format` |  | Output format: table, json, yaml or github-issue |
+| `--json` |  | Output in JSON format |
+| `--upload` |  | Save a bundle that includes available local diagnostics, even with --cloud, then ask to upload it to Docker support (table format only) |
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+sbx diagnose
+
+# Print the report as JSON
+sbx diagnose --format json
+
+# Upload the report to Docker support
+sbx diagnose --upload
+```

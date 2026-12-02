@@ -1,0 +1,28 @@
+---
+title: sbx policy rm
+description: Remove a policy rule
+---
+
+# sbx policy rm
+
+**Description:** Remove a policy rule
+
+**Usage:** `sbx policy rm COMMAND`
+
+## Description
+
+Remove a previously added allow or deny rule.
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| [`sbx policy rm network`](/reference/cli/sbx/policy/rm/network) | Remove a network rule |
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |

@@ -1,0 +1,20 @@
+---
+title: docker dhi customization build logs
+description: Get logs of a build
+---
+
+# docker dhi customization build logs
+
+**Description:** Get logs of a build
+
+**Usage:** `docker dhi customization build logs <customization-id> <build-id>`
+
+## Description
+
+Get the logs of a Docker Hardened Images customization build
+
+## Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--json` |  | Output in JSON format |

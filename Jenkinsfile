@@ -4,8 +4,8 @@ pipeline {
     options {
         ansiColor('xterm')
         disableConcurrentBuilds()
-        // 文档只有几页，构建不到 1 分钟
-        timeout(time: 30, unit: 'MINUTES')
+        // 文档约 1,660 页（中英文共约 3,300 页）
+        timeout(time: 60, unit: 'MINUTES')
     }
 
     tools {
@@ -59,7 +59,11 @@ pipeline {
                 echo 'Build VitePress docs ...'
                 sh '''
                     set -eu
-                    node ${DOCS_TOOLS}/vitepress/bin/vitepress.js build .
+                    # 生成侧边栏配置，并组装中英文站点 site/（中文在根目录，英文在 /en/）
+                    node scripts/generate.mjs
+                    node scripts/sync-zh.mjs
+                    # 页面较多，默认堆内存构建时可能内存溢出
+                    node --max-old-space-size=16384 ${DOCS_TOOLS}/vitepress/bin/vitepress.js build .
                 '''
             }
         }

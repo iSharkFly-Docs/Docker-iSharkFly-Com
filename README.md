@@ -60,22 +60,47 @@ GitHub 上有关 iSharkFly Docker
 
 ## 如何运行文档
 本文档使用 [VitePress](https://vitepress.dev/) 构建，并通过 Jenkins 部署到 Cloudflare Workers（配置见 `Jenkinsfile` 和 `wrangler.jsonc`）。
+项目结构与 Angular-iSharkFly-Com 一致：
+
+| 目录 / 文件 | 说明 |
+|---|---|
+| `src/` | 英文原文，由 `scripts/import-docker-docs.mjs` 从 [docker/docs](https://github.com/docker/docs) 导入，不要手工修改 |
+| `i18n/zh/` | 中文译文（与 `src/` 同路径），以及只有中文的页面（如 `in-action/` 实践文章、`contact.md`） |
+| `scripts/nav.json` | 导入时生成的导航和侧边栏数据 |
+| `site/` | 构建前生成的中英文站点（中文在根目录，英文在 `/en/`），不提交到仓库 |
 
 ### 安装文档工具链
-与 Angular-iSharkFly-Com 一致，文档工具链单独安装在 `.vitepress/node_modules` 中：
+文档工具链单独安装在 `.vitepress/node_modules` 中：
 
 ```bash
 npm install --prefix .vitepress --no-save --no-package-lock vitepress@1.6.3 vue@3.5.13 wrangler@4.164.0
 ```
 
+### 从 docker/docs 更新英文原文
+导入脚本还需要 `yaml`：
+
+```bash
+npm install --prefix .vitepress --no-save --no-package-lock yaml@2.8.1
+git clone --depth 1 https://github.com/docker/docs.git ../docker-docs
+node scripts/import-docker-docs.mjs ../docker-docs
+```
+
+导入时使用的上游提交记录在 `scripts/nav.json` 的 `upstream` 字段中。
+
 ### 本地预览
 ```bash
+node scripts/generate.mjs
+node scripts/sync-zh.mjs
 node .vitepress/node_modules/vitepress/bin/vitepress.js dev .
 ```
 
 ### 构建
 ```bash
-node .vitepress/node_modules/vitepress/bin/vitepress.js build .
+node scripts/generate.mjs
+node scripts/sync-zh.mjs
+node --max-old-space-size=16384 .vitepress/node_modules/vitepress/bin/vitepress.js build .
 ```
 
 构建结果输出到 `.vitepress/dist`。
+
+在 Windows 上请从大写盘符路径（如 `D:\...`）运行构建，小写盘符（`d:\...`）会导致 VitePress 渲染页面时报错。

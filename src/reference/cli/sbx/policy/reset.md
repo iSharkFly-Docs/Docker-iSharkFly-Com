@@ -1,0 +1,59 @@
+---
+title: sbx policy reset
+description: Reset policies to defaults
+---
+
+# sbx policy reset
+
+**Description:** Reset policies to defaults
+
+**Usage:** `sbx policy reset [flags]`
+
+## Description
+
+Remove all custom policies and restart the daemon to restore defaults.
+
+This deletes the local policy store and restarts the daemon immediately. You
+are then prompted to choose the global network policy; without an interactive
+terminal, initialize it after the reset by choosing a preset as shown below.
+
+If sandboxes are currently running, they will be stopped when the daemon
+shuts down. You will be prompted for confirmation unless --force is used.
+
+With --cloud:
+Remove the custom cloud network policy for your account without restarting
+the local daemon. Confirm the reset or pass --force. The command then shows
+the cloud default policy.
+
+If your account's network policy is in Docker governance, reset sets that
+policy to allow every host instead.
+
+## Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-f`, `--force` |  | Skip confirmation prompt |
+
+## Global options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
+| `-D`, `--debug` |  | Enable debug logging |
+| `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+# Reset policies — prompts if sandboxes are running
+sbx policy reset
+
+# Reset policies without confirmation
+sbx policy reset --force
+
+# Reset and initialize in a script; use balanced, allow-all, or deny-all
+sbx --no-input policy reset --force && sbx policy init balanced
+
+sbx --cloud policy reset
+sbx --cloud policy reset --force
+```
