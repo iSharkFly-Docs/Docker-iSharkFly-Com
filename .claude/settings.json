@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/bridge/)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/intro/)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/install/)",
+      "Bash(mkdir -p \"/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/how-tos\")",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/how-tos)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/how-tos/environment-variables/)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/support-and-feedback/)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/how-tos/multiple-compose-files/)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/setup/install/linux)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/features/networking)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/use-desktop)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/enterprise/enforce-sign-in)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/settings-and-maintenance)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop)",
+      "Bash(mkdir -p /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/troubleshoot-and-support/faqs /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/troubleshoot-and-support/troubleshoot)",
+      "Bash(python3 /Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/translate_release_notes.py)",
+      "Bash(python3 translate_release_notes_v2.py)",
+      "Bash(xargs -n 1 basename)",
+      "Bash(python3 translate_build_docs.py)",
+      "Bash(python3 translate_cli_101_150.py)",
+      "Bash(python3 batch_translate_cli.py)",
+      "Bash(pip3 install *)",
+      "Bash(grep -E \"\\(history|imagetools|policy|index.md|inspect.md|ls.md\\)$\")",
+      "Bash(python3 translate_cli_301_350.py)",
+      "Bash(python3 -m pip list)",
+      "Bash(python3)",
+      "Bash(python3 translate_release_notes_manual.py)",
+      "Bash(grep \"\\\\.md$\")",
+      "Bash(python3 translate_edge_mac_v2.py)",
+      "Bash(python3 translate_sbx_cli.py)",
+      "Bash(python3 translate_edge_win_v2.py)",
+      "Bash(python3 translate_edge_win_final.py)"
+    ],
+    "additionalDirectories": [
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/compose/how-tos",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/setup/install",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/features",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/enterprise",
+      "/Users/yuchenghu/Documents/WorkDir/iSharkFly/iSharkFly-Docs/Docker-iSharkFly-Com/i18n/zh/desktop/troubleshoot-and-support"
+    ]
+  }
+}

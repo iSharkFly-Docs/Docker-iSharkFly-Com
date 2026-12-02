@@ -1,0 +1,229 @@
+---
+title: docker buildx du
+description: 磁盘使用情况
+---
+
+# docker buildx du
+
+**描述：** 磁盘使用情况
+
+**用法：** `docker buildx du`
+
+## 描述
+
+磁盘使用情况
+
+## 选项
+
+| 选项 | 默认值 | 描述 |
+|--------|---------|-------------|
+| `--filter` |  | 提供过滤器值 |
+| `--format` |  | 格式化输出 |
+| `--timeout` | `20s` | 覆盖加载构建器状态的默认超时时间 |
+| `--verbose` |  | `--format=pretty` 的简写 |
+
+## 示例
+
+### 显示磁盘使用情况
+
+`docker buildx du` 命令显示当前选定的构建器的磁盘使用情况。
+
+```console
+$ docker buildx du
+ID                                RECLAIMABLE    SIZE          LAST ACCESSED
+12wgll9os87pazzft8lt0yztp*        true           1.704GB       13 days ago
+iupsv3it5ubh92aweb7c1wojc*        true           1.297GB       36 minutes ago
+ek4ve8h4obyv5kld6vicmtqyn         true           811.7MB       13 days ago
+isovrfnmkelzhtdx942w9vjcb*        true           811.7MB       13 days ago
+0jty7mjrndi1yo7xkv1baralh         true           810.5MB       13 days ago
+jyzkefmsysqiaakgwmjgxjpcz*        true           810.5MB       13 days ago
+z8w1y95jn93gvj92jtaj6uhwk         true           318MB         2 weeks ago
+rz2zgfcwlfxsxd7d41w2sz2tt         true           8.224kB*      43 hours ago
+n5bkzpewmk2eiu6hn9tzx18jd         true           8.224kB*      43 hours ago
+ao94g6vtbzdl6k5zgdmrmnwpt         true           8.224kB*      43 hours ago
+2pyjep7njm0wh39vcingxb97i         true           8.224kB*      43 hours ago
+Shared:        115.5MB
+Private:       10.25GB
+Reclaimable:   10.36GB
+Total:         10.36GB
+```
+
+如果 `RECLAIMABLE` 为 false，`docker buildx du prune` 命令将不会删除该记录，即使您使用 `--all`。这是因为该记录正在被构建器的某个组件主动使用。
+
+默认输出格式中的星号（\*）表示以下含义：
+
+- ID 旁边的星号（`zu7m6evdpebh5h8kfkpw9dlf2*`）表示该记录是可变的。记录的大小可能会改变，或者另一个构建可以获得它的所有权并对其进行更改或提交。如果您再次运行 `du` 命令，该项目可能不再存在，或者大小可能不同。
+- 大小旁边的星号（`8.288kB*`）表示该记录是共享的。记录的存储与某些其他资源（通常是镜像）共享。如果您清理这样的记录，那么您将失去构建缓存，但只会删除元数据，因为镜像仍然需要实际的存储层。
+
+### 提供过滤器值 (--filter) {#filter}
+
+与 [`buildx prune --filter`](/reference/cli/docker/buildx/prune#filter) 相同。
+
+### 格式化输出 (--format) {#format}
+
+格式化选项（`--format`）使用 Go 模板以美观的方式打印使用信息输出。
+
+Go 模板的有效占位符包括：
+
+* `.ID`
+* `.Parents`
+* `.CreatedAt`
+* `.Mutable`
+* `.Reclaimable`
+* `.Shared`
+* `.Size`
+* `.Description`
+* `.UsageCount`
+* `.LastUsedAt`
+* `.Type`
+
+当使用 `--format` 选项时，`du` 命令将按照模板声明的方式准确输出数据，或者在使用 `table` 指令时，也包括列标题。
+
+`pretty` 格式对于更详细地检查磁盘使用记录很有用。它更清楚地显示了可变和共享状态，以及有关相应层的附加信息：
+
+```console
+$ docker buildx du --format=pretty
+...
+ID:           6wqu0v6hjdwvhh8yjozrepaof
+Parents:
+ - bqx15bcewecz4wcg14b7iodvp
+Created at:   2025-06-12 15:44:02.715795569 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         1.653GB
+Description:  [build-base 4/4] COPY . .
+Usage count:  1
+Last used:    2 months ago
+Type:         regular
+
+Shared:         35.57GB
+Private:        97.94GB
+Reclaimable:    131.5GB
+Total:          133.5GB
+```
+
+以下示例使用不带标题的模板，并输出由冒号（`:`）分隔的 `ID` 和 `Size` 条目：
+
+```console
+$ docker buildx du --format "{{.ID}}: {{.Size}}"
+6wqu0v6hjdwvhh8yjozrepaof: 1.653GB
+4m8061kctvjyh9qleus8rgpgx: 1.723GB
+fcm9mlz2641u8r5eicjqdhy1l: 1.841GB
+z2qu1swvo3afzd9mhihi3l5k0: 1.873GB
+nmi6asc00aa3ja6xnt6o7wbrr: 2.027GB
+0qlam41jxqsq6i27yqllgxed3: 2.495GB
+3w9qhzzskq5jc262snfu90bfz: 2.617GB
+```
+
+以下示例使用 `table` 模板并输出 `ID` 和 `Description`：
+
+```console
+$ docker buildx du --format "table {{.ID}}    {{.Description}}"
+ID                           DESCRIPTION
+03bbhchaib8cygqs68um6hfnl    [binaries-linux 2/5] LINK COPY --link --from=binfmt-filter /out/ /
+2h8un0tyg57oj64xvbas6mzea    [cni-plugins-export 2/4] LINK COPY --link --from=cni-plugins /opt/cni/bin/loopback /buildkit-cni-loopback
+evckox33t07ob9dmollhn4h4j    [cni-plugins-export 3/4] LINK COPY --link --from=cni-plugins /opt/cni/bin/host-local /buildkit-cni-host-local
+jlxzwcw6xaomxj8irerow9bhb    [binaries-linux 4/5] LINK COPY --link --from=buildctl /usr/bin/buildctl /
+ov2oetgebkhpsw39rv1sbh5w1    [buildkit-linux 1/1] LINK COPY --link --from=binaries / /usr/bin/
+ruoczhyq25n5v9ld7n231zalx    [binaries-linux 3/5] LINK COPY --link --from=cni-plugins-export-squashed / /
+ax7cov6kizxi9ufvcwsef4occ*   local source for context
+```
+
+也支持 JSON 输出，并将打印为换行符分隔的 JSON：
+
+```console
+$ docker buildx du --format=json
+{"CreatedAt":"2025-07-29T12:36:01Z","Description":"pulled from docker.io/library/rust:1.85.1-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4","ID":"ic1gfidvev5nciupzz53alel4","LastUsedAt":"2025-07-29T12:36:01Z","Mutable":false,"Parents":["hmpdhm4sjrfpmae4xm2y3m0ra"],"Reclaimable":true,"Shared":false,"Size":"829889526","Type":"regular","UsageCount":1}
+{"CreatedAt":"2025-08-05T09:24:09Z","Description":"pulled from docker.io/library/node:22@sha256:3218f0d1b9e4b63def322e9ae362d581fbeac1ef21b51fc502ef91386667ce92","ID":"jsw7fx09l5zsda3bri1z4mwk5","LastUsedAt":"2025-08-05T09:24:09Z","Mutable":false,"Parents":["098jsj5ebbv1w47ikqigeuurs"],"Reclaimable":true,"Shared":true,"Size":"829898832","Type":"regular","UsageCount":1}
+```
+
+您可以使用 `jq` 以美观的方式打印 JSON 输出：
+
+```console
+$ docker buildx du --format=json | jq .
+{
+  "CreatedAt": "2025-07-29T12:36:01Z",
+  "Description": "pulled from docker.io/library/rust:1.85.1-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4",
+  "ID": "ic1gfidvev5nciupzz53alel4",
+  "LastUsedAt": "2025-07-29T12:36:01Z",
+  "Mutable": false,
+  "Parents": [
+    "hmpdhm4sjrfpmae4xm2y3m0ra"
+  ],
+  "Reclaimable": true,
+  "Shared": false,
+  "Size": "829889526",
+  "Type": "regular",
+  "UsageCount": 1
+}
+{
+  "CreatedAt": "2025-08-05T09:24:09Z",
+  "Description": "pulled from docker.io/library/node:22@sha256:3218f0d1b9e4b63def322e9ae362d581fbeac1ef21b51fc502ef91386667ce92",
+  "ID": "jsw7fx09l5zsda3bri1z4mwk5",
+  "LastUsedAt": "2025-08-05T09:24:09Z",
+  "Mutable": false,
+  "Parents": [
+    "098jsj5ebbv1w47ikqigeuurs"
+  ],
+  "Reclaimable": true,
+  "Shared": true,
+  "Size": "829898832",
+  "Type": "regular",
+  "UsageCount": 1
+}
+```
+
+### 使用详细输出 (--verbose) {#verbose}
+
+[`--format=pretty`](#format) 的简写：
+
+```console
+$ docker buildx du --verbose
+...
+ID:           6wqu0v6hjdwvhh8yjozrepaof
+Parents:
+ - bqx15bcewecz4wcg14b7iodvp
+Created at:   2025-06-12 15:44:02.715795569 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         1.653GB
+Description:  [build-base 4/4] COPY . .
+Usage count:  1
+Last used:    2 months ago
+Type:         regular
+
+Shared:         35.57GB
+Private:        97.94GB
+Reclaimable:    131.5GB
+Total:          133.5GB
+```
+
+### 覆盖配置的构建器实例 (--builder) {#builder}
+
+使用 `--builder` 标志检查特定构建器的磁盘使用情况。
+
+```console
+$ docker buildx du --builder mybuilder
+ID                                RECLAIMABLE    SIZE          LAST ACCESSED
+g41agepgdczekxg2mtw0dujsv*        true           1.312GB       47 hours ago
+e6ycrsa0bn9akigqgzu0sc6kr         true           318MB         47 hours ago
+our9zg4ndly65ze1ccczdksiz         true           204.9MB       45 hours ago
+b7xv3xpxnwupc81tc9ya3mgq6*        true           120.6MB       47 hours ago
+zihgye15ss6vum3wmck9egdoy*        true           79.81MB       2 days ago
+aaydharssv1ug98yhuwclkfrh*        true           79.81MB       2 days ago
+ta1r4vmnjug5dhub76as4kkol*        true           74.51MB       47 hours ago
+murma9f83j9h8miifbq68udjf*        true           74.51MB       47 hours ago
+47f961866a49g5y8myz80ixw1*        true           74.51MB       47 hours ago
+tzh99xtzlaf6txllh3cobag8t         true           74.49MB       47 hours ago
+ld6laoeuo1kwapysu6afwqybl*        true           59.89MB       47 hours ago
+yitxizi5kaplpyomqpos2cryp*        true           59.83MB       47 hours ago
+iy8aa4b7qjn0qmy9wiga9cj8w         true           33.65MB       47 hours ago
+mci7okeijyp8aqqk16j80dy09         true           19.86MB       47 hours ago
+lqvj091he652slxdla4wom3pz         true           14.08MB       47 hours ago
+fkt31oiv793nd26h42llsjcw7*        true           11.87MB       2 days ago
+uj802yxtvkcjysnjb4kgwvn2v         true           11.68MB       45 hours ago
+Reclaimable:    2.627GB
+Total:          2.627GB
+```
