@@ -135,7 +135,7 @@ pipeline {
                         // 用新版 Previews（需要 wrangler >= 4.135.0），才会出现在自定义预览域名 docker.sharkdat.com 下。
                         // Jenkins 检出的是 detached HEAD，无法自动识别分支，所以必须显式传 --name。
                         sh """
-                            ${env.WRANGLER} preview --config ${env.WRANGLER_CONFIG} \
+                            ${env.WRANGLER} preview --config ${env.WRANGLER_CONFIG} --env="" \
                               --name '${previewName}' \
                               --message '${deployMsg}' \
                               --tag '${shortSha}'
