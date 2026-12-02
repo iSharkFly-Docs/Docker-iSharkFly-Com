@@ -228,6 +228,28 @@ export default defineConfig({
   metaChunk: true,
   lastUpdated: false,
   ignoreDeadLinks: true,
+  // 构建时生成 .vitepress/dist/sitemap.xml
+  sitemap: {
+    hostname: 'https://docker-docs.isharkfly.com/',
+    // 中文页面在根目录、英文页面在 /en/ 下：互相标注 hreflang，方便搜索引擎关联两种语言的同一页面
+    transformItems: items => {
+      const urls = new Set(items.map(item => item.url));
+      return items.map(item => {
+        const zhUrl = item.url.replace(/^en\//, '');
+        const enUrl = `en/${zhUrl}`;
+        if (!urls.has(zhUrl) || !urls.has(enUrl))
+          return item;
+        return {
+          ...item,
+          links: [
+            { lang: 'zh-CN', url: zhUrl },
+            { lang: 'en', url: enUrl },
+            { lang: 'x-default', url: zhUrl },
+          ],
+        };
+      });
+    },
+  },
   locales,
   head: [
     ['link', { rel: 'icon', href: 'https://docs.docker.com/favicons/docs@2x.ico' }],
