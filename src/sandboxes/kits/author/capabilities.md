@@ -23,77 +23,10 @@ Docker Sandboxes accepts the entry without using its commands.
 All capability names have the `com.docker.sandbox/` prefix. Not verified
 means Docker Sandboxes support has not been confirmed for that capability.
 
-{{- $catalog := hugo.Data.sandbox_kit_capabilities -}}
-{{- $support := hugo.Data.sandbox_kit_support -}}
-{{- $repository := "https://github.com/docker/sandbox-kit-spec" -}}
-{{- if or (ne $catalog.format_version 1) (ne $catalog.schema_version "3") (not (findRE `^v3\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$` $catalog.version)) (not (findRE `^[0-9a-f]{40}$` $catalog.revision)) -}}
-  {{- errorf "kit-capabilities: invalid catalog format, schema, version, or revision: %s" .Position -}}
-{{- end -}}
-{{- if or (not (reflect.IsSlice $catalog.capabilities)) (not $catalog.capabilities) -}}
-  {{- errorf "kit-capabilities: catalog must contain capabilities: %s" .Position -}}
-{{- end -}}
-{{- $ids := newScratch -}}
-{{- range $catalog.capabilities -}}
-  {{- if or (not (findRE `^com\.docker\.sandbox/[a-z0-9][a-z0-9-]*@[1-9][0-9]*$` .id)) ($ids.Get .id) -}}
-    {{- errorf "kit-capabilities: invalid or duplicate catalog ID %q: %s" .id $.Position -}}
-  {{- end -}}
-  {{- $ids.Set .id true -}}
-  {{- if or (ne (printf "%T" .description) "string") (not (strings.TrimSpace .description)) -}}
-    {{- errorf "kit-capabilities: missing description for %q: %s" .id $.Position -}}
-  {{- end -}}
-  {{- if or (ne .spec_url (printf "%s/blob/%s/docs/spec/capabilities/%s.md" $repository $catalog.version .id)) (ne .schema_url (printf "%s/blob/%s/schema/capabilities/%s.schema.json" $repository $catalog.version .id)) -}}
-    {{- errorf "kit-capabilities: unpinned specification links for %q: %s" .id $.Position -}}
-  {{- end -}}
-{{- end -}}
-{{- if or (ne $support.format_version 1) (not (reflect.IsSlice $support.capabilities)) -}}
-  {{- errorf "kit-capabilities: invalid docs-owned support format: %s" .Position -}}
-{{- end -}}
-{{- $supportByID := newScratch -}}
-{{- range $entry := $support.capabilities -}}
-  {{- $id := $entry.id -}}
-  {{- if not ($ids.Get $id) -}}
-    {{- errorf "kit-capabilities: orphaned support ID %q needs review: %s" $id $.Position -}}
-  {{- end -}}
-  {{- if $supportByID.Get $id -}}
-    {{- errorf "kit-capabilities: duplicate support ID %q: %s" $id $.Position -}}
-  {{- end -}}
-  {{- if or (not (reflect.IsMap $entry)) (ne (len $entry) 4) -}}
-    {{- errorf "kit-capabilities: support ID %q needs id, local, cloud, and restrictions: %s" $id $.Position -}}
-  {{- end -}}
-  {{- $supportByID.Set $id $entry -}}
-  {{- range $field := slice "local" "cloud" -}}
-    {{- $value := index $entry $field -}}
-    {{- if or (ne (printf "%T" $value) "string") (not (findRE `^(Not verified|Unsupported|Declaration only|(Limited: )?v[0-9]+\.[0-9]+\.[0-9]+)$` $value)) -}}
-      {{- errorf "kit-capabilities: malformed %s support for %q: %s" $field $id $.Position -}}
-    {{- end -}}
-  {{- end -}}
-  {{- if or (ne (printf "%T" $entry.restrictions) "string") (not (strings.TrimSpace $entry.restrictions)) (findRE `[\r\n]` $entry.restrictions) -}}
-    {{- errorf "kit-capabilities: malformed restrictions for %q: %s" $id $.Position -}}
-  {{- end -}}
-{{- end }}
+The capability-by-capability support table is not included in this copy of
+the page yet. For the list of capabilities and their specification references,
+see the [Docker Sandbox Kit Specification](https://github.com/docker/sandbox-kit-spec).
 
-Specification descriptions and references come from the
-[Docker Sandbox Kit Specification {{ $catalog.version }}]({{ $repository }}/releases/tag/{{ $catalog.version }}).
-Docker Sandboxes support is tracked separately.
-
-{{ range $catalog.capabilities -}}
-  {{- $shortID := strings.TrimPrefix "com.docker.sandbox/" .id -}}
-  {{- $entry := ($supportByID.Get .id) | default (dict "local" "Not verified" "cloud" "Not verified" "restrictions" "Docker Sandboxes support has not been verified.") }}
-
-### {{ $shortID }}
-
-{{ .description }}
-
-| Local sandboxes | Cloud sandboxes |
-| :-------------- | :-------------- |
-| {{ $entry.local }} | {{ $entry.cloud }} |
-{aria-label="Runtime support for {{ $shortID }}"}
-
-{{ $entry.restrictions }}
-
-Specification reference: [{{ $shortID }}]({{ .spec_url }}).
-
-{{ end -}}
 
 ## Port address families
 
