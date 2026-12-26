@@ -11,6 +11,15 @@ outline:
 Here you can learn about the latest changes, new features, bug fixes, and
 known issues for each Docker Hub release.
 
+## 2026-12-18
+
+### New
+
+- Docker Hub shows the [security metadata](/docker-hub/image-library/security-metadata)
+  attached to images, such as signatures, SBOMs, and provenance attestations.
+  Look for the indicator in search results and tag lists, and view the details
+  on the **Security metadata** tab of a tag.
+
 ## 2026-08-20
 
 ### New

@@ -5,9 +5,9 @@ description: Learn how to use and verify Docker's hardened system packages in yo
 
 # Use Hardened System Packages
 
-Docker Hardened System Packages are built from source by Docker. This ensures
-supply chain integrity throughout your entire image stack by eliminating risks
-from potentially compromised public packages.
+Docker Hardened System Packages are built from source by Docker. For an
+explanation of how Docker builds, patches, and maintains them, see
+[What are Docker Hardened System Packages?](/dhi/explore/hardened-packages).
 
 Access to hardened packages varies by subscription:
 
@@ -47,11 +47,10 @@ You can add hardened packages to your own images in the following two ways.
 
 > **Subscription:** Docker Hardened Images Select or Enterprise
 
-When customizing Docker Hardened Images with DHI Select or DHI Enterprise, you
-can add hardened packages for Alpine-based images through the customization
-interface. Follow the steps to [create an image
-customization](/dhi/how-to/customize#create-an-image-customization) and select hardened
-packages during the customization process.
+With DHI Select or DHI Enterprise, you can add hardened packages to supported
+Debian-based and Alpine-based images. When you [create an image
+customization](/dhi/how-to/customize#customize-a-docker-hardened-image), select from the
+packages available for your image variant.
 
 ### Configure the package manager
 

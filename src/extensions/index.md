@@ -5,6 +5,10 @@ description: Add debugging, testing, security, and networking tools to Docker De
 
 # Docker Extensions
 
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+
 Docker Extensions let you use third-party tools within Docker Desktop to extend its functionality.
 
 You can seamlessly connect your favorite development tools to your application development and deployment workflows. Augment Docker Desktop with debugging, testing, security, and networking functionalities, and create custom add-ons using the Extensions [SDK](/extensions/extensions-sdk/).

@@ -50,6 +50,7 @@ values; other lists concatenate.
 | `--on-timeout` |  | What happens when --ttl lapses: 'stop' stops the sandbox in place so it can be started again later, 'restart' keeps it running by stopping and immediately starting it, or 'delete' removes it. Omit the flag and the server stops the sandbox when it can be started again later, and deletes it otherwise. With 'restart' a supplied --ttl must be at least 1h (cloud only). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one. |
 | `--skip-host-commands` |  | Skip host lifecycle commands and disable environment MCP commands until a later env run without this flag |
 | `--ttl` |  | Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one |
+| `--type` |  | Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; only applies when creating a sandbox; cannot be combined with sandboxOptions.cpus or sandboxOptions.memory in sbxenv.yaml) |
 
 ## Global options
 

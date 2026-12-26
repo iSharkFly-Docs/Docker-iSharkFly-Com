@@ -51,7 +51,7 @@ Run without a command to launch interactive mode, or pass a command for CLI usag
 | [`sbx ttl`](/reference/cli/sbx/ttl) | Show or extend a cloud sandbox's TTL |
 | [`sbx tui`](/reference/cli/sbx/tui) | Open the interactive TUI dashboard |
 | [`sbx version`](/reference/cli/sbx/version) | Show Docker Sandboxes version information |
-| [`sbx volume`](/reference/cli/sbx/volume/) | Manage persistent volumes (cloud-only) |
+| [`sbx volume`](/reference/cli/sbx/volume/) | Manage persistent volumes |
 
 ## Options
 

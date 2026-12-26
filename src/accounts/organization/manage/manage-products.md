@@ -228,12 +228,12 @@ sessions, including how long they ran and which images they used.
 ## AI Governance
 
 For setup and configuration, see
-[Docker Sandboxes](/ai/sandboxes/) and
-[AI Governance](/ai/governance/).
+[Docker Sandboxes](/sandboxes/) and
+[AI Governance](/ai-governance/).
 
 AI Governance is the separate paid subscription that adds the
 organization-level controls to
-[Docker Sandboxes](/ai/sandboxes/): policies for what
+[Docker Sandboxes](/sandboxes/): policies for what
 members' local sandboxes can reach on the network, mount from the filesystem,
 or call through MCP, plus sign-in enforcement and audit logs.
 
@@ -244,10 +244,10 @@ Organization policies govern only members who hold an AI Governance license.
 - [Manage licenses](/accounts/organization/manage/manage-licenses): assign AI Governance licenses to
   teams or members, or turn on **Automatic license assignment** so members
   receive a license when they run `sbx login`.
-- [Organization policies](/ai/governance/organization/policies/create-manage):
+- [Organization policies](/ai-governance/organization/policies/create-manage):
   create network, filesystem, and MCP policies under **AI Platform** in Docker
   Home, and scope them to the whole organization or to specific teams.
-- [Sign-in enforcement](/ai/governance/organization/sign-in-enforcement):
+- [Sign-in enforcement](/ai-governance/organization/sign-in-enforcement):
   deploy a configuration through your endpoint management tooling so
   `sbx login` succeeds only for members of your organization.
 
@@ -256,7 +256,7 @@ Organization policies govern only members who hold an AI Governance license.
 - [View licenses](/accounts/organization/manage/manage-licenses#view-licenses): the **Licenses** page
   shows how many AI Governance licenses you have, how many are assigned, and
   whether the assignments go to teams or to individual members.
-- [View and export audit events](/ai/governance/organization/audit/view-export):
+- [View and export audit events](/ai-governance/organization/audit/view-export):
   **AI Platform** > **Audit logs** shows the policy decisions Docker recorded
   for members' sandboxes, including who made the request, which resource it
   targeted, and whether Docker allowed or denied it.

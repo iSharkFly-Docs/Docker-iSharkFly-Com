@@ -13,8 +13,8 @@ description: Get the value of a setting
 
 Print the evaluated value of a setting.
 
-Use --json to print the complete setting record, including its source, type,
-default, and description.
+Use --format json or --format yaml to show the complete setting record,
+including its source, type, default, and description.
 
 ## Options
 

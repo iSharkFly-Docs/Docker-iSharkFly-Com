@@ -28,7 +28,7 @@ Use these docs to:
 
 ## Explore the docs
 
-- [Plans](/subscription-billing/plans/): Compare billing models and tiers for Docker, Docker Hardened Images, Docker Agentic Platform, AI Governance, and DVP.
+- [Plans](/subscription-billing/plans/): Compare billing models and tiers for Docker, Docker Sandboxes, Docker Hardened Images, AI Governance, and DVP.
 - [Manage plans](/subscription-billing/manage/plans): Subscribe to a new plan, upgrade an active plan, or cancel auto-renewal.
 - [Billing overview](/subscription-billing/manage/): Open Billing in Docker Home to review active plans, usage, costs, and credits for an account.
 - [Payment methods](/subscription-billing/manage/payment-method): Add or update a card, US bank account, or Stripe Link, or set up pay by invoice for annual organization plans.

@@ -28,6 +28,10 @@ Use --header for custom headers on remote endpoints. Header values can reference
 stored secrets; see the examples below. Header secrets come from this host's
 secret store and require a locally connected server.
 
+Use --sandbox-identity-headers for a remote endpoint that needs to know which
+sandbox is calling: each sandbox's MCP gateway then sends X-SBX-Sandbox-ID and
+X-SBX-Sandbox-Name with its own sandbox ID and name.
+
 For registration and authorization workflows, see:
 https://docs.docker.com/ai/sandboxes/mcp-gateway/
 
@@ -46,6 +50,7 @@ https://docs.docker.com/ai/sandboxes/mcp-gateway/
 | `--no-scope` |  | Request no scopes during add-time authorization, so the authorization server applies its own default grant. Suppresses required and OIDC fallback scopes; cannot be combined with --scope. Applies to --url remote OAuth servers. |
 | `--oauth-authorization-server` |  | Path or http(s) URL to an RFC 8414 oauth-authorization-server metadata JSON document |
 | `--resource` |  | RFC 8707 resource indicator to send during OAuth: an absolute URI (scheme and host, no fragment) naming the server the token is for. Overrides the value the server publishes in its RFC 9728 metadata and the one derived from --url; set it only when that derived value is wrong. Not honoured by the hosted gateway for a plain remote yet. Applies to --url remote OAuth servers. |
+| `--sandbox-identity-headers` |  | Send X-SBX-Sandbox-ID and X-SBX-Sandbox-Name with the ID and name of the sandbox whose MCP gateway connects. Applies to --url remote endpoints. |
 | `--scope` |  | Default OAuth scope to request at consent time (repeatable; a scope the server's advertised metadata does not recognize prints a warning but is still requested, since advertising a scope never promised the server would grant it either). With no --scope, the scope set the resource itself requires is requested; with neither, whichever of openid, email, profile, and offline_access are advertised are requested; other advertised scopes are excluded from this fallback. Applies to --url remote OAuth servers. |
 | `--skip-auth` |  | Register an OAuth server without starting the hosted OAuth flow |
 | `--skip-ssrf-check` |  | Skip SSRF checks for this add, including OAuth authorization-server metadata and redirects (operator asserts the provider is trusted) |
@@ -111,6 +116,11 @@ sbx mcp add acme --url https://mcp.acme.com/mcp --resource https://api.acme.com/
 # ${api-key} value is read from the secret store when a sandbox connects
 sbx mcp add acme --url https://mcp.acme.com/mcp --header 'Authorization: Bearer ${api-key}' --header 'Accept: application/json, text/event-stream'
 sbx secret set mcp:acme:api-key
+
+# Tell the server which sandbox is calling (sandbox ID and name headers);
+# store the token first so the add can reach a bearer-protected endpoint
+sbx secret set mcp:narwhal-x:token
+sbx mcp add narwhal-x --url http://127.0.0.1:PORT/mcp --header 'Authorization: Bearer ${token}' --sandbox-identity-headers
 
 # Local stdio command (runs on host — development only)
 sbx mcp add github --command npx --args @modelcontextprotocol/server-github

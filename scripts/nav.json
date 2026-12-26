@@ -1,5 +1,5 @@
 {
-  "upstream": "7e404ea6b4b606143068a15891db65b31ca97838",
+  "upstream": "5103ce13ce3cd0bf242f0bc278d2fe2f50e21e60",
   "nav": {
     "categories": [
       {
@@ -11,19 +11,23 @@
             "items": [
               {
                 "text": "Docker Sandboxes",
-                "link": "/ai/sandboxes/"
+                "link": "/sandboxes/"
+              },
+              {
+                "text": "Sandboxes CLI",
+                "link": "/sandboxes-cli/"
+              },
+              {
+                "text": "Sandboxes web console",
+                "link": "/sandboxes-web/"
               },
               {
                 "text": "Sandboxes API and SDK",
-                "link": "/ai/sandboxes-api/"
-              },
-              {
-                "text": "Docker Agentic Platform",
-                "link": "/agentic-platform/"
+                "link": "/sandboxes-api/"
               },
               {
                 "text": "AI governance",
-                "link": "/ai/governance/"
+                "link": "/ai-governance/"
               }
             ]
           },
@@ -174,7 +178,7 @@
         "link": "/reference/api/registry/"
       },
       {
-        "text": "DVP Data API",
+        "text": "Docker Verified Publishers API",
         "link": "/reference/api/dvp/"
       },
       {
@@ -248,6 +252,10 @@
       {
         "text": "docker model",
         "link": "/reference/cli/docker/model/"
+      },
+      {
+        "text": "Post-quantum key exchange",
+        "link": "/reference/post-quantum-cryptography"
       }
     ]
   },
@@ -2217,7 +2225,7 @@
     ],
     "/reference/api/dvp/": [
       {
-        "text": "DVP Data API",
+        "text": "Docker Verified Publishers API",
         "items": [
           {
             "text": "Latest",
@@ -2477,6 +2485,10 @@
           {
             "text": "Latest",
             "link": "/reference/api/sandboxes/latest/"
+          },
+          {
+            "text": "Latest",
+            "link": "/reference/api/sandboxes/legacy/"
           }
         ]
       }
@@ -3305,551 +3317,297 @@
         ]
       }
     ],
-    "/agentic-platform/": [
+    "/reference/post-quantum-cryptography": [
       {
-        "text": "Docker Agentic Platform",
-        "link": "/agentic-platform/",
+        "text": "Post-quantum key exchange",
+        "link": "/reference/post-quantum-cryptography",
+        "items": []
+      }
+    ],
+    "/sandboxes-web/": [
+      {
+        "text": "Sandboxes web console",
+        "link": "/sandboxes-web/",
         "items": [
           {
             "text": "Sign up",
-            "link": "/agentic-platform/signup"
+            "link": "/sandboxes-web/signup"
           },
           {
-            "text": "Get started",
-            "link": "/agentic-platform/get-started"
+            "text": "Launch an agent",
+            "link": "/sandboxes-web/start"
           },
           {
             "text": "Kits",
-            "link": "/agentic-platform/kits"
+            "link": "/sandboxes-web/kits"
           },
           {
             "text": "Sandboxes",
-            "link": "/agentic-platform/sandboxes"
+            "link": "/sandboxes-web/sandboxes"
           },
           {
             "text": "Guides",
-            "link": "/agentic-platform/guides/",
+            "link": "/sandboxes-web/guides/",
             "collapsed": true,
             "items": [
               {
+                "text": "Explore a sample project",
+                "link": "/sandboxes-web/guides/sample-project"
+              },
+              {
                 "text": "Share an app",
-                "link": "/agentic-platform/guides/share-app"
+                "link": "/sandboxes-web/guides/share-app"
               },
               {
                 "text": "Remote development",
-                "link": "/agentic-platform/guides/remote-development"
+                "link": "/sandboxes-web/guides/remote-development"
               },
               {
                 "text": "Local-to-cloud handoff",
-                "link": "/agentic-platform/guides/local-handoff"
+                "link": "/sandboxes-web/guides/local-handoff"
               }
             ]
           },
           {
             "text": "Schedules",
-            "link": "/agentic-platform/schedules"
+            "link": "/sandboxes-web/schedules"
           },
           {
-            "text": "MCP",
-            "link": "/agentic-platform/mcp"
+            "text": "Triggers",
+            "link": "/sandboxes-web/triggers"
+          },
+          {
+            "text": "MCP tools",
+            "link": "/sandboxes-web/mcp"
           },
           {
             "text": "Secrets",
-            "link": "/agentic-platform/secrets"
+            "link": "/sandboxes-web/secrets"
           },
           {
             "text": "Policies",
-            "link": "/agentic-platform/policies"
+            "link": "/sandboxes-web/policies"
           },
           {
             "text": "FAQ",
-            "link": "/agentic-platform/faq"
+            "link": "/sandboxes-web/faq"
           },
           {
             "text": "Release notes",
-            "link": "/agentic-platform/release-notes"
+            "link": "/sandboxes-web/release-notes"
           }
         ]
       }
     ],
-    "/ai/sandboxes/": [
+    "/sandboxes/": [
       {
         "text": "Docker Sandboxes",
-        "link": "/ai/sandboxes/",
+        "link": "/sandboxes/",
         "items": [
           {
-            "text": "Install",
-            "link": "/ai/sandboxes/install"
+            "text": "Get started",
+            "link": "/sandboxes/get-started"
           },
           {
-            "text": "Get started locally",
-            "link": "/ai/sandboxes/get-started"
+            "text": "Models and inference",
+            "link": "/sandboxes/models"
           },
           {
-            "text": "Usage",
-            "link": "/ai/sandboxes/usage"
+            "text": "Local and cloud sandboxes",
+            "link": "/sandboxes/local-and-cloud"
           },
           {
-            "text": "Cloud sandboxes",
-            "link": "/ai/sandboxes/cloud/",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Local and cloud",
-                "link": "/ai/sandboxes/cloud/local-vs-cloud"
-              },
-              {
-                "text": "Use cloud sandboxes",
-                "link": "/ai/sandboxes/cloud/usage"
-              },
-              {
-                "text": "Environment files",
-                "link": "/ai/sandboxes/cloud/environment-files"
-              },
-              {
-                "text": "Credentials",
-                "link": "/ai/sandboxes/cloud/credentials"
-              },
-              {
-                "text": "Schedules",
-                "link": "/ai/sandboxes/cloud/schedules"
-              },
-              {
-                "text": "Network policy",
-                "link": "/ai/sandboxes/cloud/network-policy"
-              },
-              {
-                "text": "Move a sandbox",
-                "link": "/ai/sandboxes/cloud/move"
-              }
-            ]
+            "text": "Workspaces and files",
+            "link": "/sandboxes/workspaces"
           },
           {
-            "text": "Agents",
-            "link": "/ai/sandboxes/agents/",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Claude Code",
-                "link": "/ai/sandboxes/agents/claude-code"
-              },
-              {
-                "text": "Codex",
-                "link": "/ai/sandboxes/agents/codex"
-              },
-              {
-                "text": "Copilot",
-                "link": "/ai/sandboxes/agents/copilot"
-              },
-              {
-                "text": "Cursor",
-                "link": "/ai/sandboxes/agents/cursor"
-              },
-              {
-                "text": "Devin",
-                "link": "/ai/sandboxes/agents/devin"
-              },
-              {
-                "text": "Docker Agent",
-                "link": "/ai/sandboxes/agents/docker-agent"
-              },
-              {
-                "text": "Droid",
-                "link": "/ai/sandboxes/agents/droid"
-              },
-              {
-                "text": "Kiro",
-                "link": "/ai/sandboxes/agents/kiro"
-              },
-              {
-                "text": "OpenCode",
-                "link": "/ai/sandboxes/agents/opencode"
-              },
-              {
-                "text": "Shell",
-                "link": "/ai/sandboxes/agents/shell"
-              }
-            ]
+            "text": "Sandbox lifecycle",
+            "link": "/sandboxes/lifecycle"
           },
           {
-            "text": "Workflows",
-            "link": "/ai/sandboxes/workflows/",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Git workflows",
-                "link": "/ai/sandboxes/workflows/git"
-              },
-              {
-                "text": "Local development",
-                "link": "/ai/sandboxes/workflows/development"
-              },
-              {
-                "text": "Authenticate tools",
-                "link": "/ai/sandboxes/workflows/authentication"
-              },
-              {
-                "text": "Agent skills",
-                "link": "/ai/sandboxes/workflows/agent-skills"
-              },
-              {
-                "text": "CI and headless",
-                "link": "/ai/sandboxes/workflows/automation"
-              }
-            ]
-          },
-          {
-            "text": "Configuration",
-            "link": "/ai/sandboxes/configuration/",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "Settings",
-                "link": "/ai/sandboxes/configuration/settings"
-              },
-              {
-                "text": "Credentials",
-                "link": "/ai/sandboxes/configuration/credentials"
-              },
-              {
-                "text": "Models",
-                "link": "/ai/sandboxes/configuration/models"
-              },
-              {
-                "text": "Environment files <span class=\"nav-badge nav-badge-tip\">Experimental</span>",
-                "link": "/ai/sandboxes/configuration/environment-files"
-              },
-              {
-                "text": "GPU passthrough",
-                "link": "/ai/sandboxes/configuration/gpu-passthrough"
-              },
-              {
-                "text": "Upstream proxy",
-                "link": "/ai/sandboxes/configuration/upstream-proxy"
-              },
-              {
-                "text": "Registry mirror",
-                "link": "/ai/sandboxes/configuration/registry-mirror"
-              }
-            ]
-          },
-          {
-            "text": "Integrations",
-            "link": "/ai/sandboxes/integrations/",
-            "collapsed": true,
-            "items": [
-              {
-                "text": "VS Code",
-                "link": "/ai/sandboxes/integrations/vscode"
-              },
-              {
-                "text": "Cursor",
-                "link": "/ai/sandboxes/integrations/cursor"
-              },
-              {
-                "text": "Claude Desktop",
-                "link": "/ai/sandboxes/integrations/claude-desktop"
-              },
-              {
-                "text": "ChatGPT",
-                "link": "/ai/sandboxes/integrations/chatgpt"
-              },
-              {
-                "text": "T3 Code",
-                "link": "/ai/sandboxes/integrations/t3-code"
-              },
-              {
-                "text": "Orca",
-                "link": "/ai/sandboxes/integrations/orca"
-              }
-            ]
-          },
-          {
-            "text": "MCP gateway",
-            "link": "/ai/sandboxes/mcp-gateway"
+            "text": "Moving between environments",
+            "link": "/sandboxes/local-handoff"
           },
           {
             "text": "Kits",
-            "link": "/ai/sandboxes/customize/",
+            "link": "/sandboxes/kits/",
             "collapsed": true,
             "items": [
               {
-                "text": "Use kits",
-                "link": "/ai/sandboxes/customize/use-kits"
-              },
-              {
                 "text": "Author kits",
-                "link": "/ai/sandboxes/customize/author/",
+                "link": "/sandboxes/kits/author/",
                 "collapsed": true,
                 "items": [
                   {
                     "text": "Compose a kit set",
-                    "link": "/ai/sandboxes/customize/author/kit-sets"
-                  },
-                  {
-                    "text": "Base images",
-                    "link": "/ai/sandboxes/customize/author/base-images"
+                    "link": "/sandboxes/kits/author/kit-sets"
                   },
                   {
                     "text": "Build an agent workload",
-                    "link": "/ai/sandboxes/customize/author/build-an-agent"
+                    "link": "/sandboxes/kits/author/build-an-agent"
                   },
                   {
                     "text": "Build a tool mixin",
-                    "link": "/ai/sandboxes/customize/author/tool-mixins"
+                    "link": "/sandboxes/kits/author/tool-mixins"
                   },
                   {
-                    "text": "Authoring patterns",
-                    "link": "/ai/sandboxes/customize/author/patterns"
-                  },
-                  {
-                    "text": "Debug a kit",
-                    "link": "/ai/sandboxes/customize/author/debug"
-                  },
-                  {
-                    "text": "Capability support",
-                    "link": "/ai/sandboxes/customize/author/capabilities"
+                    "text": "Base images",
+                    "link": "/sandboxes/kits/author/base-images"
                   },
                   {
                     "text": "Build and distribute kits",
-                    "link": "/ai/sandboxes/customize/author/distribute"
+                    "link": "/sandboxes/kits/author/distribute"
+                  },
+                  {
+                    "text": "Authoring patterns",
+                    "link": "/sandboxes/kits/author/patterns"
+                  },
+                  {
+                    "text": "Debug a kit",
+                    "link": "/sandboxes/kits/author/debug"
+                  },
+                  {
+                    "text": "Capability support",
+                    "link": "/sandboxes/kits/author/capabilities"
                   }
                 ]
               },
               {
-                "text": "Kits v2",
-                "link": "/ai/sandboxes/customize/kits-v2"
+                "text": "Migrate from v2 to v3",
+                "link": "/sandboxes/kits/migrate"
               }
             ]
           },
           {
-            "text": "Architecture",
-            "link": "/ai/sandboxes/architecture"
-          },
-          {
-            "text": "Security model",
-            "link": "/ai/sandboxes/security/",
+            "text": "Credentials and secrets",
+            "link": "/sandboxes/credentials/",
             "collapsed": true,
             "items": [
               {
-                "text": "Isolation layers",
-                "link": "/ai/sandboxes/security/isolation"
+                "text": "Credential storage and scope",
+                "link": "/sandboxes/credentials/storage"
               },
               {
-                "text": "Defaults",
-                "link": "/ai/sandboxes/security/defaults"
+                "text": "How credential injection works",
+                "link": "/sandboxes/credentials/injection"
               }
             ]
           },
           {
-            "text": "Troubleshooting",
-            "link": "/ai/sandboxes/troubleshooting"
+            "text": "Network access",
+            "link": "/sandboxes/network-access"
+          },
+          {
+            "text": "MCP tools",
+            "link": "/sandboxes/mcp-tools"
+          },
+          {
+            "text": "Security model",
+            "link": "/sandboxes/security/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Defaults",
+                "link": "/sandboxes/security/defaults"
+              },
+              {
+                "text": "Isolation layers",
+                "link": "/sandboxes/security/isolation"
+              }
+            ]
+          },
+          {
+            "text": "Local sandbox architecture",
+            "link": "/sandboxes/architecture"
           },
           {
             "text": "FAQ",
-            "link": "/ai/sandboxes/faq"
-          },
-          {
-            "text": "Release notes",
-            "link": "/ai/sandboxes/release-notes"
-          }
-        ]
-      },
-      {
-        "text": "Related reference",
-        "items": [
-          {
-            "text": "sbx",
-            "link": "/reference/cli/sbx/"
-          },
-          {
-            "text": "Audit Logs API",
-            "link": "/reference/api/ai-governance-audit-logs/"
-          },
-          {
-            "text": "Docker AI Governance API",
-            "link": "/reference/api/ai-governance/"
+            "link": "/sandboxes/faq"
           }
         ]
       }
     ],
-    "/ai/sandboxes-api/": [
+    "/sandboxes-api/": [
       {
         "text": "Sandboxes API and SDK",
-        "link": "/ai/sandboxes-api/",
+        "link": "/sandboxes-api/",
         "items": [
           {
-            "text": "Install the SDK",
-            "link": "/ai/sandboxes-api/install"
-          },
-          {
-            "text": "Get started",
-            "link": "/ai/sandboxes-api/get-started"
-          },
-          {
-            "text": "API concepts",
-            "link": "/ai/sandboxes-api/concepts"
-          },
-          {
-            "text": "Authentication and authorization",
-            "link": "/ai/sandboxes-api/authentication"
-          },
-          {
-            "text": "Errors and retries",
-            "link": "/ai/sandboxes-api/errors"
-          },
-          {
-            "text": "Compute sizes and limits",
-            "link": "/ai/sandboxes-api/limits"
-          },
-          {
-            "text": "Cookbook",
-            "link": "/ai/sandboxes-api/cookbook/",
+            "text": "SDK",
+            "link": "/sandboxes-api/sdk/",
             "collapsed": true,
             "items": [
               {
-                "text": "Authenticate to Docker",
-                "link": "/ai/sandboxes-api/cookbook/connect-to-cloud-with-a-bearer-token"
+                "text": "Get started",
+                "link": "/sandboxes-api/sdk/get-started"
               },
               {
-                "text": "Run a complete example",
-                "link": "/ai/sandboxes-api/cookbook/run-a-complete-example"
+                "text": "Lifecycle",
+                "link": "/sandboxes-api/sdk/lifecycle"
               },
               {
-                "text": "Create your first sandbox",
-                "link": "/ai/sandboxes-api/cookbook/create-your-first-sandbox"
+                "text": "Kits and environments",
+                "link": "/sandboxes-api/sdk/environments"
               },
               {
-                "text": "Run agents with kits",
-                "link": "/ai/sandboxes-api/cookbook/add-tools-with-kits"
+                "text": "Processes and output",
+                "link": "/sandboxes-api/sdk/processes"
               },
               {
-                "text": "Run your first command",
-                "link": "/ai/sandboxes-api/cookbook/run-your-first-command"
+                "text": "Volumes",
+                "link": "/sandboxes-api/sdk/volumes"
               },
               {
-                "text": "Delete a cloud sandbox",
-                "link": "/ai/sandboxes-api/cookbook/delete-a-cloud-sandbox"
+                "text": "Connectivity",
+                "link": "/sandboxes-api/sdk/connectivity"
               },
               {
-                "text": "Run an interactive shell in a cloud sandbox",
-                "link": "/ai/sandboxes-api/cookbook/run-an-interactive-shell-in-a-cloud-sandbox"
+                "text": "Secrets",
+                "link": "/sandboxes-api/sdk/secrets"
               },
               {
-                "text": "Copy a file into a cloud sandbox",
-                "link": "/ai/sandboxes-api/cookbook/copy-a-file-into-a-cloud-sandbox"
+                "text": "Features and operations",
+                "link": "/sandboxes-api/sdk/operations"
+              }
+            ]
+          },
+          {
+            "text": "REST API",
+            "link": "/sandboxes-api/http-api/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Get started",
+                "link": "/sandboxes-api/http-api/get-started"
               },
               {
-                "text": "Read files out of a sandbox",
-                "link": "/ai/sandboxes-api/cookbook/read-files-out-of-a-sandbox"
+                "text": "API reference",
+                "link": "/reference/api/sandboxes/latest/"
+              }
+            ]
+          },
+          {
+            "text": "Setup and support",
+            "items": [
+              {
+                "text": "Setup",
+                "link": "/sandboxes-api/connect"
               },
               {
-                "text": "Expose a port from a cloud sandbox",
-                "link": "/ai/sandboxes-api/cookbook/expose-a-port-from-a-cloud-sandbox"
+                "text": "Feature availability",
+                "link": "/sandboxes-api/cloud-vs-local"
               },
               {
-                "text": "Stop and restart a sandbox",
-                "link": "/ai/sandboxes-api/cookbook/stop-and-restart-a-sandbox"
+                "text": "Cloud authentication",
+                "link": "/sandboxes-api/authentication"
               },
               {
-                "text": "What your workload starts with",
-                "link": "/ai/sandboxes-api/cookbook/what-your-workload-starts-with"
+                "text": "Troubleshooting",
+                "link": "/sandboxes-api/troubleshooting"
               },
               {
-                "text": "Run something that produces real output",
-                "link": "/ai/sandboxes-api/cookbook/run-something-that-produces-real-output"
-              },
-              {
-                "text": "Register and manage an image",
-                "link": "/ai/sandboxes-api/cookbook/register-and-manage-an-image"
-              },
-              {
-                "text": "Snapshot and fork a sandbox",
-                "link": "/ai/sandboxes-api/cookbook/snapshot-and-fork-a-sandbox"
-              },
-              {
-                "text": "Control what a sandbox can reach",
-                "link": "/ai/sandboxes-api/cookbook/control-what-a-sandbox-can-reach"
-              },
-              {
-                "text": "Manage cloud secrets",
-                "link": "/ai/sandboxes-api/cookbook/manage-cloud-secrets"
-              },
-              {
-                "text": "Give a sandbox an MCP gateway",
-                "link": "/ai/sandboxes-api/cookbook/give-a-sandbox-an-mcp-gateway"
-              },
-              {
-                "text": "Add a Docker credential for cloud sandboxes",
-                "link": "/ai/sandboxes-api/cookbook/add-a-docker-credential-for-cloud-sandboxes"
-              },
-              {
-                "text": "Get a stored secret into a sandbox",
-                "link": "/ai/sandboxes-api/cookbook/get-a-stored-secret-into-a-sandbox"
-              },
-              {
-                "text": "Manage network policies",
-                "link": "/ai/sandboxes-api/cookbook/manage-network-policies"
-              },
-              {
-                "text": "Run your own container image",
-                "link": "/ai/sandboxes-api/cookbook/run-your-own-container-image"
-              },
-              {
-                "text": "Keep a cloud sandbox running",
-                "link": "/ai/sandboxes-api/cookbook/keep-a-cloud-sandbox-running"
-              },
-              {
-                "text": "Attach persistent storage",
-                "link": "/ai/sandboxes-api/cookbook/attach-persistent-storage"
-              },
-              {
-                "text": "Get an SSH certificate",
-                "link": "/ai/sandboxes-api/cookbook/get-an-ssh-certificate"
-              },
-              {
-                "text": "Get image pull URLs",
-                "link": "/ai/sandboxes-api/cookbook/get-image-pull-urls"
-              },
-              {
-                "text": "Let a stopped sandbox resume on demand",
-                "link": "/ai/sandboxes-api/cookbook/let-a-stopped-sandbox-resume-on-demand"
-              },
-              {
-                "text": "Handle errors and degradation",
-                "link": "/ai/sandboxes-api/cookbook/handle-errors-and-degradation"
-              },
-              {
-                "text": "Retry without creating duplicates",
-                "link": "/ai/sandboxes-api/cookbook/retry-without-creating-duplicates"
-              },
-              {
-                "text": "Page through and filter lists",
-                "link": "/ai/sandboxes-api/cookbook/page-through-and-filter-lists"
-              },
-              {
-                "text": "Send values the API accepts",
-                "link": "/ai/sandboxes-api/cookbook/send-values-the-api-accepts"
-              },
-              {
-                "text": "Work within the limits",
-                "link": "/ai/sandboxes-api/cookbook/work-within-the-limits"
-              },
-              {
-                "text": "Find a process you lost track of",
-                "link": "/ai/sandboxes-api/cookbook/find-a-process-you-lost-track-of"
-              },
-              {
-                "text": "Clone a cloud sandbox",
-                "link": "/ai/sandboxes-api/cookbook/clone-a-cloud-sandbox"
-              },
-              {
-                "text": "Run work across many sandboxes",
-                "link": "/ai/sandboxes-api/cookbook/run-work-across-many-sandboxes"
-              },
-              {
-                "text": "Recover when the endpoint moves",
-                "link": "/ai/sandboxes-api/cookbook/recover-when-the-endpoint-moves"
+                "text": "Go SDK samples on GitHub",
+                "link": "https://github.com/docker/sandbox-sdk-samples"
               }
             ]
           }
@@ -3860,7 +3618,7 @@
         "items": [
           {
             "text": "Docker Sandboxes API",
-            "link": "/reference/api/sandboxes/"
+            "link": "/reference/api/sandboxes/latest/"
           }
         ]
       }
@@ -4633,24 +4391,24 @@
                 "link": "/desktop/use-desktop/images"
               },
               {
-                "text": "Volumes",
-                "link": "/desktop/use-desktop/volumes"
-              },
-              {
                 "text": "Builds",
                 "link": "/desktop/use-desktop/builds"
+              },
+              {
+                "text": "Volumes",
+                "link": "/desktop/use-desktop/volumes"
               },
               {
                 "text": "Kubernetes",
                 "link": "/desktop/use-desktop/kubernetes"
               },
               {
-                "text": "Logs",
-                "link": "/desktop/use-desktop/logs"
-              },
-              {
                 "text": "Resource Saver mode",
                 "link": "/desktop/use-desktop/resource-saver"
+              },
+              {
+                "text": "Logs",
+                "link": "/desktop/use-desktop/logs"
               }
             ]
           },
@@ -4658,80 +4416,6 @@
             "text": "Features and capabilities",
             "collapsed": true,
             "items": [
-              {
-                "text": "MCP Catalog and Toolkit <span class=\"nav-badge nav-badge-info\">Beta</span>",
-                "link": "/ai/mcp-catalog-and-toolkit/",
-                "collapsed": true,
-                "items": [
-                  {
-                    "text": "Get started",
-                    "link": "/ai/mcp-catalog-and-toolkit/get-started"
-                  },
-                  {
-                    "text": "Catalog",
-                    "link": "/ai/mcp-catalog-and-toolkit/catalog"
-                  },
-                  {
-                    "text": "Profiles",
-                    "link": "/ai/mcp-catalog-and-toolkit/profiles"
-                  },
-                  {
-                    "text": "Toolkit UI",
-                    "link": "/ai/mcp-catalog-and-toolkit/toolkit"
-                  },
-                  {
-                    "text": "Use with CLI",
-                    "link": "/ai/mcp-catalog-and-toolkit/cli"
-                  },
-                  {
-                    "text": "Dynamic discovery",
-                    "link": "/ai/mcp-catalog-and-toolkit/dynamic-mcp"
-                  },
-                  {
-                    "text": "Gateway",
-                    "link": "/ai/mcp-catalog-and-toolkit/mcp-gateway"
-                  },
-                  {
-                    "text": "FAQs",
-                    "link": "/ai/mcp-catalog-and-toolkit/faqs"
-                  }
-                ]
-              },
-              {
-                "text": "Networking",
-                "link": "/desktop/features/networking/",
-                "collapsed": true,
-                "items": [
-                  {
-                    "text": "How-tos",
-                    "link": "/desktop/features/networking/networking-how-tos"
-                  }
-                ]
-              },
-              {
-                "text": "GPU support",
-                "link": "/desktop/features/gpu"
-              },
-              {
-                "text": "USB/IP support",
-                "link": "/desktop/features/usbip"
-              },
-              {
-                "text": "Synchronized file shares",
-                "link": "/desktop/features/synchronized-file-sharing"
-              },
-              {
-                "text": "containerd image store",
-                "link": "/desktop/features/containerd"
-              },
-              {
-                "text": "Wasm workloads <span class=\"nav-badge nav-badge-info\">Beta</span>",
-                "link": "/desktop/features/wasm"
-              },
-              {
-                "text": "Docker Desktop CLI",
-                "link": "/desktop/features/desktop-cli"
-              },
               {
                 "text": "Virtual Machine Manager <span class=\"nav-badge nav-badge-info\">Updated</span>",
                 "link": "/desktop/features/vmm/",
@@ -4818,6 +4502,80 @@
                   {
                     "text": "Use WSL",
                     "link": "/desktop/features/wsl/use-wsl"
+                  }
+                ]
+              },
+              {
+                "text": "Networking",
+                "link": "/desktop/features/networking/",
+                "collapsed": true,
+                "items": [
+                  {
+                    "text": "How-tos",
+                    "link": "/desktop/features/networking/networking-how-tos"
+                  }
+                ]
+              },
+              {
+                "text": "GPU support",
+                "link": "/desktop/features/gpu"
+              },
+              {
+                "text": "USB/IP support",
+                "link": "/desktop/features/usbip"
+              },
+              {
+                "text": "Synchronized file shares",
+                "link": "/desktop/features/synchronized-file-sharing"
+              },
+              {
+                "text": "containerd image store",
+                "link": "/desktop/features/containerd"
+              },
+              {
+                "text": "Docker Desktop CLI",
+                "link": "/desktop/features/desktop-cli"
+              },
+              {
+                "text": "Wasm workloads <span class=\"nav-badge nav-badge-info\">Beta</span>",
+                "link": "/desktop/features/wasm"
+              },
+              {
+                "text": "MCP Catalog and Toolkit <span class=\"nav-badge nav-badge-info\">Beta</span>",
+                "link": "/ai/mcp-catalog-and-toolkit/",
+                "collapsed": true,
+                "items": [
+                  {
+                    "text": "Get started",
+                    "link": "/ai/mcp-catalog-and-toolkit/get-started"
+                  },
+                  {
+                    "text": "Catalog",
+                    "link": "/ai/mcp-catalog-and-toolkit/catalog"
+                  },
+                  {
+                    "text": "Profiles",
+                    "link": "/ai/mcp-catalog-and-toolkit/profiles"
+                  },
+                  {
+                    "text": "Toolkit UI",
+                    "link": "/ai/mcp-catalog-and-toolkit/toolkit"
+                  },
+                  {
+                    "text": "Use with CLI",
+                    "link": "/ai/mcp-catalog-and-toolkit/cli"
+                  },
+                  {
+                    "text": "Dynamic discovery",
+                    "link": "/ai/mcp-catalog-and-toolkit/dynamic-mcp"
+                  },
+                  {
+                    "text": "Gateway",
+                    "link": "/ai/mcp-catalog-and-toolkit/mcp-gateway"
+                  },
+                  {
+                    "text": "FAQs",
+                    "link": "/ai/mcp-catalog-and-toolkit/faqs"
                   }
                 ]
               }
@@ -6501,6 +6259,10 @@
                 "link": "/docker-hub/image-library/trusted-content"
               },
               {
+                "text": "Security metadata",
+                "link": "/docker-hub/image-library/security-metadata"
+              },
+              {
                 "text": "Generative AI",
                 "link": "/docker-hub/image-library/catalogs"
               },
@@ -6689,7 +6451,7 @@
             "link": "/reference/api/hub/"
           },
           {
-            "text": "DVP Data API",
+            "text": "Docker Verified Publishers API",
             "link": "/reference/api/dvp/"
           }
         ]
@@ -6712,6 +6474,10 @@
               {
                 "text": "Hardened images",
                 "link": "/dhi/explore/what"
+              },
+              {
+                "text": "Hardened system packages",
+                "link": "/dhi/explore/hardened-packages"
               },
               {
                 "text": "Build process",
@@ -7355,6 +7121,10 @@
             "link": "/offload/quickstart"
           },
           {
+            "text": "Install without Docker Desktop",
+            "link": "/offload/install"
+          },
+          {
             "text": "Core concepts",
             "link": "/offload/core-concepts"
           },
@@ -7453,13 +7223,6 @@
       {
         "text": "Testcontainers",
         "link": "/testcontainers",
-        "items": []
-      }
-    ],
-    "/tcc": [
-      {
-        "text": "Testcontainers Cloud",
-        "link": "/tcc",
         "items": []
       }
     ],
@@ -7597,8 +7360,8 @@
                 "link": "/subscription-billing/plans/docker"
               },
               {
-                "text": "Docker Agentic Platform",
-                "link": "/subscription-billing/plans/docker-agentic-platform"
+                "text": "Docker Sandboxes",
+                "link": "/subscription-billing/plans/docker-sandboxes"
               },
               {
                 "text": "Docker Hardened Images",
@@ -7611,6 +7374,10 @@
               {
                 "text": "Docker Verified Publisher",
                 "link": "/subscription-billing/plans/docker-verified-publisher"
+              },
+              {
+                "text": "Docker Agentic Platform",
+                "link": "/subscription-billing/plans/docker-agentic-platform"
               }
             ]
           },
@@ -7809,6 +7576,15 @@
             ]
           }
         ]
+      },
+      {
+        "text": "Related reference",
+        "items": [
+          {
+            "text": "Post-quantum key exchange",
+            "link": "/reference/post-quantum-cryptography"
+          }
+        ]
       }
     ],
     "/faqs/": [
@@ -7868,94 +7644,102 @@
         "items": []
       }
     ],
-    "/ai/governance/": [
+    "/ai-governance/": [
       {
         "text": "AI governance",
-        "link": "/ai/governance/",
+        "link": "/ai-governance/",
         "items": [
           {
             "text": "Local policy",
-            "link": "/ai/governance/local/",
+            "link": "/ai-governance/local/",
             "collapsed": true,
             "items": [
               {
                 "text": "Try it out",
-                "link": "/ai/governance/local/try-it-out"
+                "link": "/ai-governance/local/try-it-out"
               },
               {
                 "text": "Manage network rules",
-                "link": "/ai/governance/local/network-rules"
+                "link": "/ai-governance/local/network-rules"
               },
               {
                 "text": "Respond to approvals",
-                "link": "/ai/governance/local/approvals"
+                "link": "/ai-governance/local/approvals"
               },
               {
                 "text": "Inspect policies",
-                "link": "/ai/governance/local/inspect"
+                "link": "/ai-governance/local/inspect"
               },
               {
                 "text": "Test and monitor",
-                "link": "/ai/governance/local/test-monitor"
+                "link": "/ai-governance/local/test-monitor"
               }
             ]
           },
           {
             "text": "Organization governance",
-            "link": "/ai/governance/organization/",
+            "link": "/ai-governance/organization/",
             "collapsed": true,
             "items": [
               {
                 "text": "Get started",
-                "link": "/ai/governance/organization/get-started"
+                "link": "/ai-governance/organization/get-started"
+              },
+              {
+                "text": "Manage governance",
+                "link": "/ai-governance/organization/manage-governance"
               },
               {
                 "text": "Enforce sign-in",
-                "link": "/ai/governance/organization/sign-in-enforcement"
+                "link": "/ai-governance/organization/sign-in-enforcement"
               },
               {
                 "text": "Policies",
-                "link": "/ai/governance/organization/policies/",
+                "link": "/ai-governance/organization/policies/",
                 "collapsed": true,
                 "items": [
                   {
                     "text": "Network",
-                    "link": "/ai/governance/organization/policies/network"
+                    "link": "/ai-governance/organization/policies/network"
                   },
                   {
                     "text": "Filesystem",
-                    "link": "/ai/governance/organization/policies/filesystem"
+                    "link": "/ai-governance/organization/policies/filesystem"
                   },
                   {
                     "text": "MCP",
-                    "link": "/ai/governance/organization/policies/mcp"
+                    "link": "/ai-governance/organization/policies/mcp"
                   },
                   {
                     "text": "Create and manage",
-                    "link": "/ai/governance/organization/policies/create-manage"
+                    "link": "/ai-governance/organization/policies/create-manage"
                   }
                 ]
               },
               {
                 "text": "Audit logs",
-                "link": "/ai/governance/organization/audit/",
+                "link": "/ai-governance/organization/audit/",
                 "collapsed": true,
                 "items": [
                   {
                     "text": "Configure delivery",
-                    "link": "/ai/governance/organization/audit/configure"
+                    "link": "/ai-governance/organization/audit/configure"
+                  },
+                  {
+                    "text": "Review insights",
+                    "link": "/ai-governance/organization/audit/insights"
                   },
                   {
                     "text": "View and export",
-                    "link": "/ai/governance/organization/audit/view-export"
+                    "link": "/ai-governance/organization/audit/view-export"
                   },
                   {
                     "text": "Forward to a SIEM",
-                    "link": "/ai/governance/organization/audit/siem"
+                    "link": "/ai-governance/organization/audit/siem"
                   },
                   {
                     "text": "Retrieve with the API",
-                    "link": "/ai/governance/organization/audit/api"
+                    "link": "/ai-governance/organization/audit/api"
                   }
                 ]
               }
@@ -7967,29 +7751,29 @@
             "items": [
               {
                 "text": "Network rules",
-                "link": "/ai/governance/reference/network-rules"
+                "link": "/ai-governance/reference/network-rules"
               },
               {
                 "text": "Filesystem mount rules",
-                "link": "/ai/governance/reference/filesystem-rules"
+                "link": "/ai-governance/reference/filesystem-rules"
               },
               {
                 "text": "MCP policy",
-                "link": "/ai/governance/reference/mcp-policy"
+                "link": "/ai-governance/reference/mcp-policy"
               },
               {
                 "text": "Policy limits",
-                "link": "/ai/governance/reference/policy-limits"
+                "link": "/ai-governance/reference/policy-limits"
               },
               {
                 "text": "Audit records",
-                "link": "/ai/governance/reference/audit-records"
+                "link": "/ai-governance/reference/audit-records"
               }
             ]
           },
           {
             "text": "Troubleshooting",
-            "link": "/ai/governance/troubleshooting"
+            "link": "/ai-governance/troubleshooting"
           }
         ]
       },
@@ -8023,6 +7807,257 @@
           {
             "text": "Docker Sandboxes",
             "link": "/get-docker/sandboxes"
+          }
+        ]
+      }
+    ],
+    "/sandboxes-cli/": [
+      {
+        "text": "Sandboxes CLI",
+        "link": "/sandboxes-cli/",
+        "items": [
+          {
+            "text": "Install",
+            "link": "/sandboxes-cli/install"
+          },
+          {
+            "text": "Launch an agent",
+            "link": "/sandboxes-cli/start"
+          },
+          {
+            "text": "Explore a local sandbox",
+            "link": "/sandboxes-cli/get-started"
+          },
+          {
+            "text": "Usage",
+            "link": "/sandboxes-cli/usage"
+          },
+          {
+            "text": "Cloud sandboxes",
+            "link": "/sandboxes-cli/cloud/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Use cloud sandboxes",
+                "link": "/sandboxes-cli/cloud/usage"
+              },
+              {
+                "text": "Run a project from a file",
+                "link": "/sandboxes-cli/cloud/environment-files"
+              },
+              {
+                "text": "Sandbox lifetimes",
+                "link": "/sandboxes-cli/cloud/lifetimes"
+              },
+              {
+                "text": "Schedules",
+                "link": "/sandboxes-cli/cloud/schedules"
+              },
+              {
+                "text": "Network policy",
+                "link": "/sandboxes-cli/cloud/network-policy"
+              },
+              {
+                "text": "Move a sandbox",
+                "link": "/sandboxes-cli/cloud/move"
+              }
+            ]
+          },
+          {
+            "text": "Agents",
+            "link": "/sandboxes-cli/agents/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Antigravity",
+                "link": "/sandboxes-cli/agents/antigravity"
+              },
+              {
+                "text": "Claude Code",
+                "link": "/sandboxes-cli/agents/claude-code"
+              },
+              {
+                "text": "Codex",
+                "link": "/sandboxes-cli/agents/codex"
+              },
+              {
+                "text": "Copilot",
+                "link": "/sandboxes-cli/agents/copilot"
+              },
+              {
+                "text": "Cursor",
+                "link": "/sandboxes-cli/agents/cursor"
+              },
+              {
+                "text": "Devin",
+                "link": "/sandboxes-cli/agents/devin"
+              },
+              {
+                "text": "Docker Agent",
+                "link": "/sandboxes-cli/agents/docker-agent"
+              },
+              {
+                "text": "Droid",
+                "link": "/sandboxes-cli/agents/droid"
+              },
+              {
+                "text": "Kiro",
+                "link": "/sandboxes-cli/agents/kiro"
+              },
+              {
+                "text": "OpenCode",
+                "link": "/sandboxes-cli/agents/opencode"
+              },
+              {
+                "text": "Shell",
+                "link": "/sandboxes-cli/agents/shell"
+              }
+            ]
+          },
+          {
+            "text": "Run a kit",
+            "link": "/sandboxes-cli/use-kits"
+          },
+          {
+            "text": "Workflows",
+            "link": "/sandboxes-cli/workflows/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Git workflows",
+                "link": "/sandboxes-cli/workflows/git"
+              },
+              {
+                "text": "Local development",
+                "link": "/sandboxes-cli/workflows/development"
+              },
+              {
+                "text": "Authenticate tools",
+                "link": "/sandboxes-cli/workflows/authentication"
+              },
+              {
+                "text": "Agent skills",
+                "link": "/sandboxes-cli/workflows/agent-skills"
+              },
+              {
+                "text": "CI and headless",
+                "link": "/sandboxes-cli/workflows/automation"
+              }
+            ]
+          },
+          {
+            "text": "Configuration",
+            "link": "/sandboxes-cli/configuration/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Settings",
+                "link": "/sandboxes-cli/configuration/settings"
+              },
+              {
+                "text": "Credentials",
+                "link": "/sandboxes-cli/configuration/credentials/",
+                "collapsed": true,
+                "items": [
+                  {
+                    "text": "Host secret sources",
+                    "link": "/sandboxes-cli/configuration/credentials/secret-sources"
+                  },
+                  {
+                    "text": "Custom secrets",
+                    "link": "/sandboxes-cli/configuration/credentials/custom-secrets"
+                  },
+                  {
+                    "text": "Kit approval",
+                    "link": "/sandboxes-cli/configuration/credentials/kit-approval"
+                  },
+                  {
+                    "text": "Registry access",
+                    "link": "/sandboxes-cli/configuration/credentials/registry-access"
+                  },
+                  {
+                    "text": "Local secret store",
+                    "link": "/sandboxes-cli/configuration/credentials/local-secret-store"
+                  }
+                ]
+              },
+              {
+                "text": "Models",
+                "link": "/sandboxes-cli/configuration/models"
+              },
+              {
+                "text": "Environment files <span class=\"nav-badge nav-badge-tip\">Experimental</span>",
+                "link": "/sandboxes-cli/configuration/environment-files"
+              },
+              {
+                "text": "GPU passthrough",
+                "link": "/sandboxes-cli/configuration/gpu-passthrough"
+              },
+              {
+                "text": "Upstream proxy",
+                "link": "/sandboxes-cli/configuration/upstream-proxy"
+              },
+              {
+                "text": "Registry mirror",
+                "link": "/sandboxes-cli/configuration/registry-mirror"
+              }
+            ]
+          },
+          {
+            "text": "Integrations",
+            "link": "/sandboxes-cli/integrations/",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "VS Code",
+                "link": "/sandboxes-cli/integrations/vscode"
+              },
+              {
+                "text": "Cursor",
+                "link": "/sandboxes-cli/integrations/cursor"
+              },
+              {
+                "text": "Claude Desktop",
+                "link": "/sandboxes-cli/integrations/claude-desktop"
+              },
+              {
+                "text": "ChatGPT",
+                "link": "/sandboxes-cli/integrations/chatgpt"
+              },
+              {
+                "text": "T3 Code",
+                "link": "/sandboxes-cli/integrations/t3-code"
+              },
+              {
+                "text": "Orca",
+                "link": "/sandboxes-cli/integrations/orca"
+              }
+            ]
+          },
+          {
+            "text": "MCP tools",
+            "link": "/sandboxes-cli/mcp-gateway"
+          },
+          {
+            "text": "Troubleshooting",
+            "link": "/sandboxes-cli/troubleshooting"
+          },
+          {
+            "text": "FAQ",
+            "link": "/sandboxes-cli/faq"
+          },
+          {
+            "text": "Release notes",
+            "link": "/sandboxes-cli/release-notes"
+          }
+        ]
+      },
+      {
+        "text": "Related reference",
+        "items": [
+          {
+            "text": "sbx",
+            "link": "/reference/cli/sbx/"
           }
         ]
       }
@@ -10597,6 +10632,10 @@
             ]
           },
           {
+            "text": "Post-quantum key exchange",
+            "link": "/reference/post-quantum-cryptography"
+          },
+          {
             "text": "API reference",
             "link": "/reference/api/",
             "collapsed": true,
@@ -10745,16 +10784,21 @@
               },
               {
                 "text": "Docker Sandboxes API",
+                "link": "/reference/api/sandboxes/latest/",
                 "collapsed": true,
                 "items": [
                   {
                     "text": "Latest",
                     "link": "/reference/api/sandboxes/latest/"
+                  },
+                  {
+                    "text": "Latest",
+                    "link": "/reference/api/sandboxes/legacy/"
                   }
                 ]
               },
               {
-                "text": "DVP Data API",
+                "text": "Docker Verified Publishers API",
                 "collapsed": true,
                 "items": [
                   {
@@ -11232,16 +11276,21 @@
           },
           {
             "text": "Docker Sandboxes API",
+            "link": "/reference/api/sandboxes/latest/",
             "collapsed": true,
             "items": [
               {
                 "text": "Latest",
                 "link": "/reference/api/sandboxes/latest/"
+              },
+              {
+                "text": "Latest",
+                "link": "/reference/api/sandboxes/legacy/"
               }
             ]
           },
           {
-            "text": "DVP Data API",
+            "text": "Docker Verified Publishers API",
             "collapsed": true,
             "items": [
               {

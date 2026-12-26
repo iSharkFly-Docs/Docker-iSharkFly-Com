@@ -1,11 +1,11 @@
 ---
 title: sbx kit add
-description: Add a mixin to a sandbox
+description: Add a mixin to a sandbox (deprecated)
 ---
 
 # sbx kit add
 
-**Description:** Add a mixin to a sandbox
+**Description:** Add a mixin to a sandbox (deprecated)
 
 **Usage:** `sbx kit add SANDBOX REFERENCE [flags]`
 
@@ -15,6 +15,9 @@ description: Add a mixin to a sandbox
 > This command is experimental. Experimental features are intended for testing and feedback as their functionality or design may change between releases without warning or can be removed entirely in a future release.
 
 ## Description
+
+Deprecated. In the future, you will only be able to add kits when creating
+sandboxes.
 
 Add a mixin artifact to an existing sandbox.
 

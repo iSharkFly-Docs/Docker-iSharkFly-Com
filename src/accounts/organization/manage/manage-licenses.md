@@ -112,13 +112,19 @@ When the toggle is on:
 - Docker Team or Business: members receive a license when they use
   Docker Desktop.
 - AI Governance: members receive a license when they use
-  [Docker Sandboxes](/ai/sandboxes/).
+  [Docker Sandboxes](/sandboxes/).
 - Licenses are provisioned on a first-come, first-served basis.
 - Licenses are assigned until exhausted.
   - Once the available licenses are exhausted, automatic license assignment
     stops until more licenses are available.
-  - Members can still use Docker Sandboxes or Docker Desktop, but
-    organization policies for those products won't affect their usage.
+  - Members can still use Docker Desktop, but organization policies for
+    Docker Desktop won't affect their usage.
+  - Unless you
+    [block Docker Sandboxes for members without an AI Governance license](/ai-governance/organization/manage-governance#block-members-without-a-license),
+    members can still use Docker Sandboxes. Organization policies for
+    Docker Sandboxes won't affect their usage. Only the
+    [local policies](/ai-governance/local/) on their own
+    machines apply.
 
 AI Governance licenses include single sign-on (SSO) and provisioning with
 System for Cross-domain Identity Management (SCIM) or Just-in-Time (JIT),

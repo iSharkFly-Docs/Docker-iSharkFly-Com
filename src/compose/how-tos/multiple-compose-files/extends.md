@@ -6,7 +6,7 @@ description: Learn how to reuse service configurations across files and projects
 
 # Extend your Compose file
 
-Docker Compose's [`extends` attribute](/reference/compose-file/services#extends)
+Docker Compose's [`extends` attribute](/reference/compose-file/workload-spec#extends)
 lets you share common configurations among different files, or even different
 projects entirely.
 
@@ -196,4 +196,4 @@ services:
 
 ## Reference information
 
-- [`extends`](/reference/compose-file/services#extends)
+- [`extends`](/reference/compose-file/workload-spec#extends)

@@ -6,8 +6,6 @@ description: Answers to common questions about Docker Desktop release frequency,
 
 # FAQs on Docker Desktop releases
 
-### How often will new releases be?
-
 New releases are available every week, unless there are critical fixes that
 need to be released sooner.
 
@@ -24,11 +22,15 @@ Sometimes new versions are rolled out gradually over a few days. Therefore,
 if you wait, it will turn up soon. Alternatively, you can select **Check for
 updates** in the Docker menu to get the latest version immediately.
 
-### How do I ensure that all users in my organization are using the same version?
+
+
+
 
 This is managed through your IT administrator's endpoint management software.
 
-### Which Docker Desktop versions are supported?
+
+
+
 
 > [!IMPORTANT]
 >
@@ -48,7 +50,9 @@ Docker recommends running the latest Docker Desktop release. See the
 [release notes](/desktop/release-notes) for the latest version and
 download links.
 
-### How do I install an older version?
+
+
+
 
 Installers are limited to the
 [six-month download window](#which-docker-desktop-versions-are-supported).
@@ -76,7 +80,9 @@ operating system.
    - [Install Docker Desktop on Mac](/desktop/setup/install/mac-install)
    - [Install Docker Desktop on Linux](/desktop/setup/install/linux/)
 
-### Why do I get a 403 download error?
+
+
+
 
 A `403 Forbidden` response means the installer for that build isn't available
 to download. This usually means the build is outside the

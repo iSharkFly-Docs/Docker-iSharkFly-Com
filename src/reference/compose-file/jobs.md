@@ -9,6 +9,12 @@ description: Explore all the attributes the jobs top-level element can have,
 > **Availability:** Experimental  
 > **Requires:** Docker Compose 5.8.0 and later, and Docker Engine [29.10.0](/engine/release-notes/29#29100) and later with the [jobs extension](/engine/daemon/jobs#turn-on-the-jobs-extension) turned on
 
+> [!IMPORTANT]
+>
+> Jobs is experimental and needs the
+> [jobs extension](/engine/daemon/jobs#turn-on-the-jobs-extension)
+> turned on in Docker Engine.
+
 The top-level `jobs` element declares containers that run to completion, such
 as database migrations and backups. A job runs when you start it with
 `docker compose run`, on a cron schedule, or both. Docker Engine records every
@@ -17,23 +23,24 @@ execution of a job with its state and exit code.
 `jobs` is a map whose keys are job names and whose values are job definitions.
 Job names can contain letters, digits, `.`, `_`, and `-`.
 
-A job definition supports all attributes defined in the [Container specification](/reference/compose-file/container-spec)
-and the [Workload specification](/reference/compose-file/workload-spec), as well as the following job-specific attributes.
-
-A job can depend on services or on other jobs using `depends_on`, but a service cannot
-depend on a job: the "run this job before my service starts" pattern is not what jobs
-are for.
-
 Jobs and services share one namespace. A name can't belong to both a service
 and a job, so a name always refers to a single element, for example as the
 target of a `depends_on` entry or of `docker compose run`. Compose returns an
 error when a service and a job have the same name.
 
-> [!IMPORTANT]
->
-> Jobs are experimental and need the
-> [jobs extension](/engine/daemon/jobs#turn-on-the-jobs-extension)
-> turned on in Docker Engine.
+Services, jobs, and init containers share many attributes. Each attribute is documented once, on one of the following pages.
+
+| Page | Services | Jobs | `pre_start` init containers |
+| ---- | :------: | :--: | :-------------------------: |
+| [Container specification](/reference/compose-file/container-spec) | ✓ | ✓ | ✓ |
+| [Workload specification](/reference/compose-file/workload-spec) | ✓ | ✓ | |
+| [Services](/reference/compose-file/services) | ✓ | | |
+| [Jobs](/reference/compose-file/jobs) | | ✓ | |
+
+- The container specification covers the attributes of a single container, such as `image`, `command`, and `environment`.
+- The workload specification covers how Compose builds, exposes, and health-checks a workload, which can be a service or a job, and whether it is included in a given run. It uses attributes such as `build`, `ports`, `healthcheck`, and `profiles`.
+
+Some attributes are shared but behave differently for services and jobs: [`depends_on`](/reference/compose-file/workload-spec#depends_on) and [`extends`](/reference/compose-file/workload-spec#extends). The workload specification describes each difference.
 
 ## Example
 
@@ -58,74 +65,6 @@ jobs:
 ```
 
 ## Attributes
-
-A job definition accepts the following attributes.
-
-### Container and workload attributes
-
-A job accepts every attribute of the [container specification](/reference/compose-file/container-spec)
-and the [workload specification](/reference/compose-file/workload-spec), the same attributes that
-services share, and [`extends`](#extends). It doesn't accept the other
-[service-specific attributes](/reference/compose-file/services), which manage the lifecycle of a
-long-running service:
-
-| Attribute                              | Why it doesn't apply                                    |
-| -------------------------------------- | ------------------------------------------------------- |
-| `deploy`, `scale`                      | A run is a single container; jobs have no replicas      |
-| `restart`                              | A job runs to completion; see `concurrency` instead     |
-| `post_start`, `pre_start`, `pre_stop`  | Lifecycle hooks of a long-running service               |
-| `container_name`                       | Each run creates its own container                      |
-| `attach`                               | `docker compose run` streams the output                 |
-| `develop`, `provider`, `links`, `external_links` | Not supported for jobs                  |
-
-A job can set [`depends_on`](/reference/compose-file/workload-spec#depends_on) to services and to other
-jobs. `docker compose run` starts the services and runs the jobs that a job
-depends on first. A job that another job depends on runs as a regular
-container and has no run record. Docker Engine doesn't evaluate `depends_on`
-when it starts a scheduled job. A service can't set `depends_on` to a job.
-
-### `profiles`
-
-`profiles` defines a list of named profiles for the job. A job with
-`profiles` is only active when one of its profiles is active, unless you target
-it with `docker compose run`. In that case, Compose activates its profiles. See
-[Profiles](/reference/compose-file/profiles).
-
-### `extends`
-
-`extends` lets a job share a common configuration with another job. It uses the
-same syntax and merge rules as the [`extends` attribute of services](/reference/compose-file/services#extends).
-The value is a mapping with a required `service` key and an optional `file` key.
-The attributes that the extending job declares override or complete the ones of
-the base.
-
-Services and jobs are extended separately. A job can only extend another job,
-and a service can only extend another service. In the `extends` mapping,
-`service` therefore holds the name of the job you reference, and `file` is a
-Compose file that declares this job under its `jobs` top-level element. When
-`file` isn't set, the referenced job is declared in the same Compose file.
-
-```yaml
-jobs:
-  base-task:
-    image: myapp:latest
-    environment:
-      LOG_LEVEL: info
-    triggers:
-      manual: true
-
-  nightly-report:
-    extends:
-      service: base-task
-    command: ./generate-report.sh
-    triggers:
-      schedule:
-        - "0 3 * * *"
-```
-
-The restrictions, the lookup of the referenced element, and the handling of
-circular references that apply to [services](/reference/compose-file/services#extends) apply to jobs
-as well.
 
 ### `triggers`
 
@@ -226,4 +165,4 @@ stopped. The value is one of:
 
 - For a walkthrough, see [Run jobs in Compose](/compose/how-tos/jobs).
 - To turn on jobs in Docker Engine, see [Manage jobs in Docker Engine](/engine/daemon/jobs).
-- For how jobs interact with profiles, see [Profiles](/reference/compose-file/profiles).
+- For how jobs interact with profiles, see [Profiles](/reference/compose-file/workload-spec#profiles).

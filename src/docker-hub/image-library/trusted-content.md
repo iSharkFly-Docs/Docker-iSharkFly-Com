@@ -171,7 +171,9 @@ as OCI artifacts in Docker Hub.
 DHI is designed to reduce vulnerabilities and simplify compliance while fitting
 into existing Docker workflows with little to no retooling required. Docker
 maintains near-zero CVEs in DHI images, and DHI images and charts include
-signed security metadata such as SBOMs and provenance attestations.
+signed security metadata such as SBOMs and provenance attestations. You can
+view this metadata on Docker Hub. For more information, see [Security
+metadata](/docker-hub/image-library/security-metadata).
 
 Image and chart repositories have special badges
 on Docker Hub, making it easier to identify trusted DHI content.

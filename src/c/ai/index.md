@@ -8,10 +8,11 @@ description: Run AI agents in isolated sandboxes with security policies and
 
 ## Docker Sandboxes
 
-- [Docker Sandboxes](https://docs.docker.com/manuals/ai/sandboxes)
-- [Sandboxes API and SDK](https://docs.docker.com/manuals/ai/sandboxes-api)
-- [Docker Agentic Platform](https://docs.docker.com/manuals/agentic-platform)
-- [AI governance](https://docs.docker.com/manuals/ai/governance)
+- [Docker Sandboxes](https://docs.docker.com/manuals/sandboxes)
+- [Sandboxes CLI](https://docs.docker.com/manuals/sandboxes-cli)
+- [Sandboxes web console](https://docs.docker.com/manuals/sandboxes-web)
+- [Sandboxes API and SDK](https://docs.docker.com/manuals/sandboxes-api)
+- [AI governance](https://docs.docker.com/manuals/ai-governance)
 
 ## Models & assistants
 

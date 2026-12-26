@@ -6,13 +6,19 @@ description: Explore all the container attributes shared by services, jobs, and
 
 # Container specification
 
-A container specification defines the runtime configuration of a single container. It's the
-common set of attributes shared by anything that runs a container: [services](/reference/compose-file/services),
-[jobs](/reference/compose-file/jobs), and the init containers that [`pre_start`](/reference/compose-file/services#pre_start) declares.
+Services, jobs, and init containers share many attributes. Each attribute is documented once, on one of the following pages.
 
-Attributes that only apply to an orchestrated workload, such as `build`, `ports`, and
-`healthcheck`, aren't part of the container specification. The
-[workload specification](/reference/compose-file/workload-spec) defines them.
+| Page | Services | Jobs | `pre_start` init containers |
+| ---- | :------: | :--: | :-------------------------: |
+| [Container specification](/reference/compose-file/container-spec) | ✓ | ✓ | ✓ |
+| [Workload specification](/reference/compose-file/workload-spec) | ✓ | ✓ | |
+| [Services](/reference/compose-file/services) | ✓ | | |
+| [Jobs](/reference/compose-file/jobs) | | ✓ | |
+
+- The container specification covers the attributes of a single container, such as `image`, `command`, and `environment`.
+- The workload specification covers how Compose builds, exposes, and health-checks a workload, which can be a service or a job, and whether it is included in a given run. It uses attributes such as `build`, `ports`, `healthcheck`, and `profiles`.
+
+Some attributes are shared but behave differently for services and jobs: [`depends_on`](/reference/compose-file/workload-spec#depends_on) and [`extends`](/reference/compose-file/workload-spec#extends). The workload specification describes each difference.
 
 ## Attributes
 
@@ -162,8 +168,6 @@ cap_drop:
 ```
 
 ### `cgroup`
-
-> **Requires:** Docker Compose [2.15.0](https://github.com/docker/compose/releases/tag/v2.15.0) and later
 
 `cgroup` specifies the cgroup namespace to join. When unset, it is the container runtime's decision to
 select which cgroup namespace to use, if supported.
@@ -396,8 +400,6 @@ dns_search:
 
 ### `driver_opts`
 
-> **Requires:** Docker Compose [2.27.1](https://github.com/docker/compose/releases/tag/v2.27.1) and later
-
 `driver_opts` specifies a list of options as key-value pairs to pass to the driver. These options are
 driver-dependent.
 
@@ -472,8 +474,6 @@ attributes.
 
 #### `required`
 
-> **Requires:** Docker Compose [2.24.0](https://github.com/docker/compose/releases/tag/v2.24.0) and later
-
 The `required` attribute defaults to `true`. When `required` is set to `false` and the `.env` file is missing, Compose silently ignores the entry.
 
 ```yml
@@ -485,8 +485,6 @@ env_file:
 ```
 
 #### `format`
-
-> **Requires:** Docker Compose [2.30.0](https://github.com/docker/compose/releases/tag/v2.30.0) and later
 
 The `format` attribute lets you use an alternative file format for the `env_file`. When not set, `env_file` is parsed according to the Compose rules outlined in [`Env_file` format](#env_file-format).
 
@@ -622,8 +620,6 @@ configuration, which means for Linux `/etc/hosts` get extra lines:
 
 ### `gpus`
 
-> **Requires:** Docker Compose [2.30.0](https://github.com/docker/compose/releases/tag/v2.30.0) and later
-
 `gpus` specifies GPU devices to be allocated for container usage. This is equivalent to a [device request](/reference/compose-file/deploy#devices) with
 an implicit `gpu` capability.
 
@@ -749,8 +745,6 @@ The `com.docker.compose` label prefix is reserved. Specifying labels with this p
 results in a runtime error.
 
 ### `label_file`
-
-> **Requires:** Docker Compose [2.32.2](https://github.com/docker/compose/releases/tag/v2.32.2) and later
 
 The `label_file` attribute lets you load labels for a service from an external file or a list of files. This provides a convenient way to manage multiple labels without cluttering the Compose file.
 
@@ -1019,8 +1013,6 @@ are not affected.
 
 #### `interface_name`
 
-> **Requires:** Docker Compose [2.36.0](https://github.com/docker/compose/releases/tag/v2.36.0) and later
-
 `interface_name` lets you specify the name of the network interface used to connect a service to a given network. This ensures consistent and predictable interface naming across services and networks.
 
 ```yaml
@@ -1089,8 +1081,6 @@ networks:
 
 #### `mac_address`
 
-> **Requires:** Docker Compose [2.23.2](https://github.com/docker/compose/releases/tag/v2.23.2) and later
-
 `mac_address` sets the Mac address used by the service container when connecting to this particular network.
 
 #### `driver_opts`
@@ -1109,8 +1099,6 @@ services:
 ```
 
 #### `gw_priority`
-
-> **Requires:** Docker Compose [2.33.1](https://github.com/docker/compose/releases/tag/v2.33.1) and later
 
 The network with the highest `gw_priority` is selected as the default gateway for the service container.
 If unspecified, the default value is 0.
@@ -1462,8 +1450,6 @@ userns_mode: "host"
 ```
 
 ### `uts`
-
-> **Requires:** Docker Compose [2.15.1](https://github.com/docker/compose/releases/tag/v2.15.1) and later
 
 `uts` configures the UTS namespace mode set for the service container. When unspecified
 it is the runtime's decision to assign a UTS namespace, if supported. Available values are:

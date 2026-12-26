@@ -10,7 +10,7 @@ Profiles help you adjust your Compose application for different environments or 
 ## Assigning profiles to services
 
 Services are associated with profiles through the
-[`profiles` attribute](/reference/compose-file/services#profiles) which takes an
+[`profiles` attribute](/reference/compose-file/workload-spec#profiles) which takes an
 array of profile names:
 
 ```yaml
@@ -43,7 +43,7 @@ Valid profiles names follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
 > [!TIP]
 >
 > The core services of your application shouldn't be assigned `profiles` so
-> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](/reference/compose-file/jobs#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
+> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](/reference/compose-file/workload-spec#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
 
 ## Start specific profiles
 
@@ -177,4 +177,4 @@ $ docker compose stop phpmyadmin
 
 ## Reference information
 
-[`profiles`](/reference/compose-file/services#profiles)
+[`profiles`](/reference/compose-file/workload-spec#profiles)

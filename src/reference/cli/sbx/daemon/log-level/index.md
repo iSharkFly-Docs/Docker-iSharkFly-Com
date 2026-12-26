@@ -22,3 +22,9 @@ description: Show or change sandboxd's per-category log levels
 | `--cloud` |  | Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list) |
 | `-D`, `--debug` |  | Enable debug logging |
 | `--no-input` |  | Never prompt; commands that need an answer fail with the command to run instead |
+
+## Examples
+
+```console
+sbx daemon log-level
+```

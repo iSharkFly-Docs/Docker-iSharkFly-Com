@@ -21,7 +21,7 @@ Organization owners and members with a custom role that includes the
 > Use activity logs for an admin audit trail of your organization and
 > repositories, including AI Governance policy and settings changes. For
 > enforcement events, such as policy decisions and sandbox sessions, see
-> [AI Governance Audit Logs](/ai/governance/organization/audit/).
+> [AI Governance Audit Logs](/ai-governance/organization/audit/).
 
 ## Access activity logs
 
@@ -235,7 +235,7 @@ The following table lists Offload events that cover lease start and end.
 The following table lists governance events that cover the AI Governance
 admin audit trail, such as policy and settings changes. For enforcement
 events, such as policy decisions and sandbox sessions, see
-[AI Governance Audit Logs](/ai/governance/organization/audit/).
+[AI Governance Audit Logs](/ai-governance/organization/audit/).
 
 | Event | Description |
 |:------|:------------|
@@ -250,7 +250,7 @@ events, such as policy decisions and sandbox sessions, see
 
 - [Roles and permissions](/security/roles-and-permissions/) for
   the **View activity logs** permission and custom roles
-- [AI Governance Audit Logs](/ai/governance/organization/audit/) for
+- [AI Governance Audit Logs](/ai-governance/organization/audit/) for
   enforcement events such as policy decisions and sandbox sessions
 - [Audit logs API](/reference/api/hub/latest/#tag-audit-logs) to query events
   programmatically

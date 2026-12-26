@@ -140,8 +140,6 @@ Consult the [network drivers documentation](/engine/network/) for more informati
 
 ### `enable_ipv4`
 
-> **Requires:** Docker Compose [2.33.1](https://github.com/docker/compose/releases/tag/v2.33.1) and later
-
 `enable_ipv4` can be used to disable IPv4 address assignment.
 
 ```yml

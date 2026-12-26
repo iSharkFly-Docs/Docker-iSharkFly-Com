@@ -6,8 +6,6 @@ description: Learn how to package, publish, and securely run Docker Compose
 
 # Package and deploy Docker Compose applications as OCI artifacts
 
-> **Requires:** Docker Compose [2.34.0](https://github.com/docker/compose/releases/tag/v2.34.0) and later
-
 Docker Compose supports working with [OCI artifacts](/docker-hub/repos/manage/hub-images/oci-artifacts), allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
 
 ## Publish your Compose application as an OCI artifact

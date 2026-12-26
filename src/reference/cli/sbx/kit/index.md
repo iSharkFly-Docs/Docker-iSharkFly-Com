@@ -26,7 +26,7 @@ commands, and files.
 
 | Command | Description |
 |---------|-------------|
-| [`sbx kit add`](/reference/cli/sbx/kit/add) | **experimental** Add a mixin to a sandbox |
+| [`sbx kit add`](/reference/cli/sbx/kit/add) | **experimental** Add a mixin to a sandbox (deprecated) |
 | [`sbx kit builder`](/reference/cli/sbx/kit/builder/) | **experimental** Manage the kit builder sandbox |
 | [`sbx kit inspect`](/reference/cli/sbx/kit/inspect) | **experimental** Show kit artifact details |
 | [`sbx kit pack`](/reference/cli/sbx/kit/pack) | **experimental** Package a directory as a kit artifact |

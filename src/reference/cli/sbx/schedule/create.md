@@ -17,6 +17,9 @@ exactly one of --prompt or --command in it.
 KIT is an agent name such as claude, or an oci:// kit reference. Each run's sandbox
 denies all egress except the kit's own and --allow-network.
 
+Each run is sized from the kit unless --type or --cpus and --memory say otherwise:
+--type micro, small, medium, large or xl picks a paid size.
+
 ## Options
 
 | Option | Default | Description |
@@ -37,6 +40,7 @@ denies all egress except the kit's own and --allow-network.
 | `--prompt` |  | Prompt each run passes to the kit's agent |
 | `--static-mcp` |  | Cloud MCP gateway servers each run's sandbox gets, comma-separated or repeated |
 | `--timezone` |  | IANA time zone the cron expression is evaluated in, e.g. Europe/Berlin |
+| `--type` |  | Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory) |
 | `-w`, `--workdir` |  | Directory the prompt or command runs in |
 | `--working-dir` |  | Alias for --workdir |
 

@@ -139,6 +139,6 @@ Best practices for fair use include:
 
 - [Choose a PAT or OAT](/security/access-tokens/)
 - [Look up PAT permissions](/security/access-tokens/reference#personal-access-token-permissions)
-- [Authenticate to Cloud Sandboxes](/ai/sandboxes-api/authentication)
+- [Authenticate to Cloud Sandboxes](/sandboxes-api/authentication)
 - [Create an OAT](/security/access-tokens/organization-access-tokens)
 - [Turn on two-factor authentication](/security/authentication/2fa/)

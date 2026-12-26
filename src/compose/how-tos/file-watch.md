@@ -5,8 +5,6 @@ description: Use File watch to automatically update running services as you work
 
 # Use Compose Watch
 
-> **Requires:** Docker Compose [2.22.0](https://github.com/docker/compose/releases/tag/v2.22.0) and later
-
 The `watch` attribute automatically updates and previews your running Compose services as you edit and save your code. For many projects, this enables a hands-off development workflow once Compose is running, as services automatically update themselves when you save your work.
 
 `watch` adheres to the following file path rules:

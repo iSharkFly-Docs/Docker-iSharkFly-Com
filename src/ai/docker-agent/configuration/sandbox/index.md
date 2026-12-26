@@ -5,11 +5,11 @@ description: Run agents in an isolated Docker sandbox VM.
 
 # Sandbox Mode
 
-_Run agents in an isolated [Docker sandbox VM](/ai/sandboxes/)._
+_Run agents in an isolated [Docker sandbox VM](https://docs.docker.com/ai/sandboxes/)._
 
 ## Overview
 
-Sandbox mode integrates Docker Agent with [Docker Sandboxes](/ai/sandboxes/).
+Sandbox mode integrates Docker Agent with [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/).
 Docker Agent prefers the standalone `sbx` CLI when available and otherwise
 uses the `docker sandbox` CLI plugin. `--sbx=false` forces the plugin backend.
 The `--sandbox` flag asks the selected backend to create or reuse a VM and
@@ -26,7 +26,7 @@ start a raw `docker run` container; it orchestrates the selected sandbox CLI.
 > [!NOTE]
 > **Requirements**
 >
-> Install and configure [Docker Sandboxes](/ai/sandboxes/) before
+> Install and configure [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) before
 > using `--sandbox`. The standalone `sbx` CLI is optional if `docker sandbox` is available.
 > Cloud mode requires a cloud-enabled build of the selected CLI and a Docker login; it does not require a local Docker Desktop VM. Kits v3 require a v3-capable sbx release.
 
@@ -295,7 +295,7 @@ Select one with `--template`:
 $ docker agent run --sandbox --template docker/docker-agent-sbx-templates:edge agent.yaml
 ```
 
-Or point the [`sbx`](/ai/sandboxes/) CLI at it
+Or point the [`sbx`](https://docs.docker.com/ai/sandboxes/) CLI at it
 directly, without going through Docker Agent:
 
 ```bash
@@ -303,7 +303,7 @@ $ sbx create -t docker/docker-agent-sbx-templates:latest
 ```
 
 > [!TIP]
-> The [`sbx` documentation](/ai/sandboxes/) covers the
+> The [`sbx` documentation](https://docs.docker.com/ai/sandboxes/) covers the
 > sandbox CLI and runtime independently of Docker Agent.
 
 ### What they contain

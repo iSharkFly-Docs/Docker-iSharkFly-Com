@@ -155,15 +155,15 @@ Docker from the repository.
    ```console
    $ apt list --all-versions docker-ce
 
+   docker-ce/noble 5:29.10.2-1~ubuntu.24.04~noble <arch>
    docker-ce/noble 5:29.10.1-1~ubuntu.24.04~noble <arch>
-   docker-ce/noble 5:29.10.0-1~ubuntu.24.04~noble <arch>
    ...
    ```
 
    Select the desired version and install:
 
    ```console
-   $ VERSION_STRING=5:29.10.1-1~ubuntu.24.04~noble
+   $ VERSION_STRING=5:29.10.2-1~ubuntu.24.04~noble
    $ sudo apt install docker-ce=$VERSION_STRING docker-ce-cli=$VERSION_STRING containerd.io docker-buildx-plugin docker-compose-plugin
    ```
 
