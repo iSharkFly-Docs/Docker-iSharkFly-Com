@@ -87,7 +87,7 @@ project requirements.
 Docker Desktop sandboxes let users run AI coding agents in isolated microVMs
 through the `docker sandbox` command. The `docker sandbox` plugin was removed
 in Docker Desktop 4.80.0. Use the standalone
-[`sbx` CLI](/ai/sandboxes/) instead.
+[`sbx` CLI](/sandboxes-cli/) instead.
 
 ### Docker Scout features
 

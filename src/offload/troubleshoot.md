@@ -5,16 +5,16 @@ description: Learn how to troubleshoot issues with Docker Offload.
 
 # Troubleshoot Docker Offload
 
-> **Subscription:** Docker Agentic Platform  
+> **Subscription:** Docker Sandboxes  
 > **Requires:** Docker Desktop 4.97 or later
 
 Docker Offload requires:
 
-- Docker Desktop 4.97 or later
+- Docker Desktop 4.97 or later, or the [standalone plugin](/offload/install)
 - Authentication
 - An active internet connection
 - No restrictive proxy or firewall blocking traffic to Docker Cloud
-- A Docker Agentic Platform subscription
+- A Docker Sandboxes subscription
 - **Enable Docker Offload** turned off, if the setting appears in Docker
   Desktop settings
 
@@ -27,8 +27,8 @@ error to a fix.
 
 | You see | Cause | Fix |
 | --- | --- | --- |
-| A message telling you to turn off **Enable Docker Offload** when you run `docker offload create` or `docker --cloud` | The setting is on, so your commands use Docker Offload v1 | Turn off **Enable Docker Offload** in **Settings** > **Docker Offload**, then confirm your account has a Docker Agentic Platform subscription |
-| No Docker Agentic Platform subscription, with a link to purchase | Your account doesn't have a subscription that covers Docker Offload | [Activate a subscription](/agentic-platform/signup#activate-cloud-access) |
+| A message telling you to turn off **Enable Docker Offload** when you run `docker offload create` or `docker --cloud` | The setting is on, so your commands use Docker Offload v1 | Turn off **Enable Docker Offload** in **Settings** > **Docker Offload**, then confirm your account has a Docker Sandboxes subscription |
+| No Docker Sandboxes subscription, with a link to purchase | Your account doesn't have a subscription that covers Docker Offload | [Activate a subscription](/sandboxes-web/signup#activate-cloud-access) |
 
 ## Builds or containers aren't running in the cloud
 

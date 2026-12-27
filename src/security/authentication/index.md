@@ -24,9 +24,10 @@ SSO requires a Docker Business subscription, or an
 [AI Governance](/accounts/organization/manage/manage-licenses)
 license. OIDC connections require a Docker Team or Business subscription.
 
-To require Docker Desktop users to sign in as organization members, see
-[Enforce sign-in](/desktop/enterprise/enforce-sign-in/).
-Enforce sign-in is configured in Enterprise, not in this section.
+To require Docker Desktop users to sign in as organization members, you
+enforce sign-in in
+[Enterprise](/desktop/enterprise/enforce-sign-in/), not in
+this section.
 
 ## Next steps
 

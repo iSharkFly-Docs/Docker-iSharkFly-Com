@@ -6,7 +6,7 @@ description: Find documentation on Docker Offload to help you offload containers
 
 # Docker Offload
 
-> **Subscription:** Docker Agentic Platform  
+> **Subscription:** Docker Sandboxes  
 > **Requires:** Docker Desktop 4.97 or later
 
 Docker Offload is a fully managed service that lets you offload building and
@@ -34,8 +34,7 @@ virtualization.
   virtual desktop environments or systems that don't support nested
   virtualization.
 
-Docker Offload is for individual developers, and it's included with a [Docker
-Agentic Platform](/subscription-billing/plans/docker-agentic-platform) subscription. You pay for the time your cloud sandbox runs.
+Docker Offload is for individual developers, and it's included with a [Docker Sandboxes](/subscription-billing/plans/docker-agentic-platform) subscription. You pay for the time your cloud sandbox runs.
 
 > [!NOTE]
 >
@@ -51,6 +50,7 @@ In the following topics, learn about Docker Offload, how to set it up, use it
 for your workflows, and troubleshoot common issues.
 
 - [Quickstart](/offload/quickstart): Get up and running with Docker Offload in just a few steps.
+- [Install without Docker Desktop](/offload/install): Install the Docker Offload plugin on Linux, macOS, or Windows hosts that don't run Docker Desktop.
 - [How Offload works](https://docs.docker.com/offload/about/): Learn about Docker Offload and how it works.
 - [Manage cloud sandboxes](/offload/sandboxes): Start, stop, inspect, and resume the cloud sandbox that runs your containers.
 - [Usage](/offload/usage): Learn how Docker Offload is billed and how to monitor your spend.

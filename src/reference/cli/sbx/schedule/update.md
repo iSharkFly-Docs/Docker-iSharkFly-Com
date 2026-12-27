@@ -15,9 +15,9 @@ Update a schedule's settings or what it runs.
 
 --name, --description, --cron, --timezone and --enabled change only those settings.
 Any other flag, or KIT, rebuilds what each run executes from the flags given, so
-restate --prompt or --command and every run flag to keep: --static-mcp, the
-network flags, --max-run-duration, --cpus, --memory, --platform, --env and
---workdir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
+restate --prompt or --command and the run settings you want to keep. A schedule
+stores dimensions, not a type name; restate its sizing to keep it when rebuilding.
+Without KIT, the schedule's current kit is resolved again.
 
 ## Options
 
@@ -39,6 +39,7 @@ network flags, --max-run-duration, --cpus, --memory, --platform, --env and
 | `--prompt` |  | Prompt each run passes to the kit's agent |
 | `--static-mcp` |  | Cloud MCP gateway servers each run's sandbox gets, comma-separated or repeated |
 | `--timezone` |  | IANA time zone the cron expression is evaluated in, e.g. Europe/Berlin |
+| `--type` |  | Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory) |
 | `-w`, `--workdir` |  | Directory the prompt or command runs in |
 | `--working-dir` |  | Alias for --workdir |
 

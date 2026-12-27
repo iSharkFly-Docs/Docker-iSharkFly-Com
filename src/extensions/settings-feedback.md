@@ -5,6 +5,10 @@ description: Extensions
 
 # Settings and feedback for Docker Extensions
 
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+
 ## Settings
 
 ### Turn on or turn off extensions

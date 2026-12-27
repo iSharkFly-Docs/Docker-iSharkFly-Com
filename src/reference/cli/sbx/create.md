@@ -31,9 +31,10 @@ Available agents: claude, codex, copilot, cursor, devin, docker-agent, droid, ki
 With --cloud:
 Create a cloud sandbox for an agent.
 
-Cloud sandboxes have no host workspace, so no path follows the agent. Sizing
-comes from --cpus and --memory and must land on a billable shape; without them
-a cloud sandbox gets 2 CPUs and 4 GiB. A template named with -t / --template
+Cloud sandboxes have no host workspace, so no path follows the agent.
+Use --type included for the allocation provided by your account, or select a paid
+shape by name. Without --type, the kit or template supplies the sizing unless
+explicit dimensions are requested. A template named with -t / --template
 must already exist in the cloud registry.
 
 Cloud sandboxes use cloud network policies. Host network and HTTP policies
@@ -53,7 +54,7 @@ by create to attach to the agent.
 | `--deny-network` |  | Add a per-sandbox network deny rule at creation time. Can be specified multiple times. The rule applies only to the new sandbox and can be listed or removed later with 'sbx policy ls &lt;NAME>' or 'sbx policy rm network --sandbox &lt;NAME> --resource &lt;HOST>'. Safe under centralized governance because a local deny can only narrow, never widen, egress. |
 | `-e`, `--env` |  | Set an environment variable in the sandbox (can be repeated): KEY=VALUE, or a bare KEY to take the value from the current environment |
 | `--env-file` |  | Read environment variables from a file (can be repeated). --env wins over any file; a later file wins over an earlier one |
-| `--image-ref` |  | OCI image reference for inline-mode cloud create (mutually exclusive with --template; requires --cpus and --memory) |
+| `--image-ref` |  | OCI image reference for a cloud sandbox; use --type or both --cpus and --memory (cannot be combined with --template) |
 | `--kit` |  | **experimental** Additional kit reference (must be a mixin; directory, ZIP, git, or OCI). Can be specified multiple times |
 | `--kit-arg` |  | **experimental** Value for an argument the kit declares, as name=value for every kit or kit.name=value for one (can be repeated) |
 | `--kit-args-file` |  | **experimental** File of name=value kit arguments, one per line (can be repeated); --kit-arg overrides |
@@ -70,6 +71,7 @@ by create to attach to the agent.
 | `--static-mcp` |  | MCP server names that form the sandbox's fixed (static) MCP set. Accepts a comma-separated list (--static-mcp notion,atlassian), repeated flags (--static-mcp notion --static-mcp atlassian), or a mix; all forms accumulate into the same set. Use none for a static set with no servers, local sandboxes only. The set is chosen once at creation time. Local sandboxes take names registered with 'sbx mcp add'. Cloud sandboxes resolve names on the cloud MCP gateway. |
 | `-t`, `--template` |  | Container image to use for the sandbox (default: agent-specific image) |
 | `--ttl` |  | Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side) |
+| `--type` |  | Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory) |
 | `-v`, `--volume` |  | **experimental** Attach an existing persistent volume, NAME:MOUNTPATH (cloud only, experimental; repeatable) |
 
 ## Global options
@@ -122,6 +124,9 @@ sbx --cloud create claude
 
 # Create a named cloud sandbox with a mixin baked in
 sbx --cloud create --name my-project claude --kit ./my-mixin/
+
+# Create an included-tier cloud sandbox for claude
+sbx --cloud create --type included claude
 
 # Create from a template that already exists in the cloud registry
 sbx --cloud create -t TEMPLATE

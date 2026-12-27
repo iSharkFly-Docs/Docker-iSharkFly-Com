@@ -6,8 +6,6 @@ description: Learn how to use provider services in Docker Compose to integrate
 
 # Use provider services
 
-> **Requires:** Docker Compose [2.36.0](https://github.com/docker/compose/releases/tag/v2.36.0) and later
-
 Docker Compose supports provider services, which allow integration with services whose lifecycles are managed by third-party components rather than by Compose itself.  
 This feature enables you to define and utilize platform-specific services without the need for manual setup or direct lifecycle management.
 

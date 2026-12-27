@@ -52,13 +52,13 @@ support, use `docker version`:
 ```console
 $ docker version
 Client: Docker Engine - Community
- Version:           29.10.1
+ Version:           29.10.2
  API version:       1.57
  ...
 
 Server: Docker Engine - Community
  Engine:
-  Version:          29.10.1
+  Version:          29.10.2
   API version:      1.57 (minimum version 1.40)
   ...
 ```
@@ -148,7 +148,7 @@ to provide full compatibility, some functionality may not be available.
 
 API versions before v1.40 are deprecated and no longer supported by current
 versions of the Docker Engine and CLI. You can find archived documentation
-for deprecated versions of the API [in the code repository on GitHub](https://github.com/moby/moby/tree/docker-v29.10.1/api/docs):
+for deprecated versions of the API [in the code repository on GitHub](https://github.com/moby/moby/tree/docker-v29.10.2/api/docs):
 
 | Docker version | Maximum API version | Minimum API version | Change log                                                         |
 |:---------------|:--------------------|:--------------------|:-------------------------------------------------------------------|

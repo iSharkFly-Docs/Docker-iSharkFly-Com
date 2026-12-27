@@ -6,8 +6,6 @@ description: Learn how to use Docker Compose lifecycle hooks like pre_start,
 
 # Using lifecycle hooks with Compose
 
-> **Requires:** Docker Compose [2.30.0](https://github.com/docker/compose/releases/tag/v2.30.0) and later
-
 ## Services lifecycle hooks
 
 When Docker Compose runs a container, it uses two elements, 

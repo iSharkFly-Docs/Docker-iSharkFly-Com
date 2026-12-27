@@ -16,7 +16,7 @@ and subscriptions.
 ### New
 
 - [Docker Offload](/offload/) is now included with a
-  [Docker Agentic Platform](/subscription-billing/plans/docker-agentic-platform)
+  [Docker Sandboxes](/subscription-billing/plans/docker-agentic-platform)
   subscription for individual accounts. You pay for the time the cloud
   sandbox runs. Organizations can still subscribe to
   [Docker Offload v1](/offload/v1/).
@@ -97,7 +97,7 @@ and subscriptions.
 ### Bug fixes and enhancements
 
 - Accounts that already have cloud sandboxes skip
-  [Docker Agentic Platform](/subscription-billing/plans/docker-agentic-platform)
+  [Docker Sandboxes](/subscription-billing/plans/docker-agentic-platform)
   checkout.
 
 ## 2026-09-29
@@ -129,7 +129,7 @@ and subscriptions.
 ### New
 
 - You can now subscribe to the
-  [Docker Agentic Platform](/subscription-billing/plans/docker-agentic-platform)
+  [Docker Sandboxes](/subscription-billing/plans/docker-agentic-platform)
   pay-as-you-go plan with an individual account to run agents in cloud
   sandboxes. Compute is metered by the second while a sandbox runs.
 
@@ -212,7 +212,7 @@ and subscriptions.
   now available. Administrators can purchase licenses through sales,
   [assign them to members](/accounts/organization/manage/manage-licenses),
   and enforce
-  [organization policies](/ai/governance/organization/policies/) for
+  [organization policies](/ai-governance/organization/policies/) for
   Docker AI products from Docker Home.
 
 ## 2026-03-03

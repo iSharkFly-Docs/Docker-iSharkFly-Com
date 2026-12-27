@@ -81,7 +81,7 @@ Extend later with 'sbx --cloud ttl'.
 | `--name` |  | Name for the destination sandbox (default: 'moved-' + the source name, with a short unique suffix for cloud destinations or when the local name is taken; an explicit name is used unchanged) |
 | `--on-timeout` |  | What happens to the destination cloud sandbox when its TTL lapses: 'stop' stops it in place so it can be started again later, 'restart' keeps it running by stopping and immediately starting it, or 'delete' removes it. Not every sandbox supports 'stop', and an explicit request the server refuses fails the move after the source has been stopped and uploaded, so the sandbox is restored but the transfer is spent. With 'restart' a supplied --ttl must be at least 1h. Default: stop when the sandbox supports it, else the server default (delete). Only with --to cloud |
 | `--to` |  | Destination of the move: 'local' (cloud to local) or 'cloud' (local to cloud) |
-| `--ttl` |  | Time-to-live for the destination cloud sandbox (15s to 24h, e.g. 30m, 2h; units are case-insensitive; only with --to cloud; default: server-side) |
+| `--ttl` |  | Time-to-live for the destination cloud sandbox (e.g. 30m, 2h; units are case-insensitive), from 15s up to your account's maximum (only with --to cloud; default: server-side) |
 
 ## Global options
 

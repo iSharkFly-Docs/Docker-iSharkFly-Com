@@ -25,7 +25,7 @@ Docker Desktop 适用于：
 
 > [!TIP]
 > 
-> 如果您已经安装了 Docker Desktop，可以通过 Docker 菜单 ![whale menu](/assets/desktop/images/whale-x.svg) 中选择 **关于 Docker Desktop** 来检查您拥有的 Compose 版本。
+> 如果您已经安装了 Docker Desktop，可以通过 Docker 菜单选择 **关于 Docker Desktop** 来检查您拥有的 Compose 版本。
 
 ### 插件（仅限 Linux）
 

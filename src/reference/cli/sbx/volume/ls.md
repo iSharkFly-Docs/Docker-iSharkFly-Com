@@ -16,6 +16,7 @@ description: List persistent volumes
 | `--format` |  | Output format: table, json or yaml |
 | `--json` |  | Output in JSON format |
 | `-q`, `--quiet` |  | Only display volume names |
+| `--sandbox` |  | Limit local volumes to a sandbox name |
 
 ## Global options
 
@@ -28,5 +29,6 @@ description: List persistent volumes
 ## Examples
 
 ```console
+sbx volume ls --sandbox my-sandbox
 sbx --cloud volume ls
 ```

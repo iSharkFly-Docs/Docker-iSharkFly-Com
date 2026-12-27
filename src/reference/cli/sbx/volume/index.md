@@ -1,24 +1,38 @@
 ---
 title: sbx volume
-description: Manage persistent volumes (cloud-only)
+description: Manage persistent volumes
 ---
 
 # sbx volume
 
-**Description:** Manage persistent volumes (cloud-only)
+**Description:** Manage persistent volumes
 
 **Usage:** `sbx volume COMMAND`
 
 ## Description
 
-Manage persistent volumes for cloud sandboxes.
+Manage retained local Kit storage and persistent cloud volumes.
 
-Volumes provide persistent storage that survives across sandbox runs.
-Data is saved as a snapshot when a sandbox exits, not continuously
-synced. If multiple sandboxes mount the same volume concurrently, the
-last sandbox to exit wins — its snapshot overwrites the others.
+Locally, the block volumes a Kit declares with volume@1 belong to a sandbox
+name and survive sandbox removal: a sandbox created under the same name
+reattaches them. Volumes of earlier Kit formats are removed with the sandbox. List them
+with volume ls, and remove them by name with volume rm once the sandbox is
+removed. They are never removed automatically.
 
-Volumes are a cloud-only feature; every subcommand requires --cloud.
+Local volumes are stored on this host only and are not replicated. Losing
+the host disk, or resetting sbx storage, destroys them.
+
+A Kit volume's size is its capacity limit, 512 MiB when the Kit declares
+none. Host disk space is not reserved: the volume takes space as data is
+written, so it can fill before reaching its size when the host disk is full.
+
+With --cloud, volumes belong to your cloud account. They provide
+persistent storage that survives across sandbox runs. Data is saved as a
+snapshot when a sandbox exits, not continuously synced. If multiple
+sandboxes mount the same volume concurrently, the last sandbox to exit
+wins and its snapshot overwrites the others.
+
+Creating and inspecting named volumes requires --cloud.
 
 ## Commands
 
@@ -27,7 +41,7 @@ Volumes are a cloud-only feature; every subcommand requires --cloud.
 | [`sbx volume create`](/reference/cli/sbx/volume/create) | Create a new persistent volume |
 | [`sbx volume inspect`](/reference/cli/sbx/volume/inspect) | Show volume details |
 | [`sbx volume ls`](/reference/cli/sbx/volume/ls) | List persistent volumes |
-| [`sbx volume rm`](/reference/cli/sbx/volume/rm) | Remove a persistent volume |
+| [`sbx volume rm`](/reference/cli/sbx/volume/rm) | Remove persistent volumes |
 
 ## Global options
 

@@ -5,7 +5,7 @@ description: Learn about Docker Offload, its features, and how it works.
 
 # Core concepts
 
-> **Subscription:** Docker Agentic Platform  
+> **Subscription:** Docker Sandboxes  
 > **Requires:** Docker Desktop 4.97 or later
 
 Docker Offload replaces the need to build or run containers locally by
@@ -27,11 +27,11 @@ sandboxes](/offload/sandboxes#work-with-local-and-cloud-containers).
 
 ## Relationship to Docker Sandboxes
 
-Docker Offload runs on the same cloud infrastructure as [cloud
-sandboxes](/ai/sandboxes/cloud/) in Docker Agentic Platform.
+Docker Offload runs on the same cloud infrastructure as [Docker cloud
+sandboxes](/sandboxes-cli/cloud/).
 
 A sandbox that Docker Offload creates belongs to your account and appears in
-the Docker Agentic Platform Console with a name that starts with `offload-`.
+the Docker Sandboxes web console with a name that starts with `offload-`.
 
 ## Cloud resources
 
@@ -92,7 +92,7 @@ machine](/offload/sandboxes#connect-from-more-than-one-machine).
 
 | | Docker Offload | [Docker Offload v1](/offload/v1/) |
 | --- | --- | --- |
-| Subscription | Docker Agentic Platform, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
+| Subscription | Docker Sandboxes, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
 | Start with | `docker --cloud <command>` or `docker offload create` | `docker offload start`, or the Dashboard toggle |
 | On stop | Sandbox pauses and keeps its state | Environment is terminated and its contents are deleted |
 | Multiple machines | Connect to the same sandbox from more than one machine | One session per user at a time |

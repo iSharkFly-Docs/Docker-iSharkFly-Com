@@ -20,7 +20,9 @@ With --cloud:
 Upload a tar file as a cloud template. Takes FILE and NAME; NAME must be
 unique per account. Uploads can take several minutes.
 
-Cloud uploads require --cpus and --memory-mib to match a billable sandbox shape:
+Cloud uploads need a billable sandbox shape. Name it with --type, or give
+--cpus and --memory-mib that match it exactly; --type cannot be combined with
+either sizing flag:
 
 - micro (1 vCPU / 2048 MiB)
 - small (2 vCPU / 4096 MiB)
@@ -36,9 +38,10 @@ disk, and the microVM checkpoint for faster resume.
 | Option | Default | Description |
 |--------|---------|-------------|
 | `--capture-mode` | `disk` | What gets captured for this template. "disk" (default) captures only the filesystem — cold-boot from a standard OCI image, faster load. "all" captures memory + disk + microVM checkpoint — sub-second TTI on resume, slower load. Only effective with --cloud. |
-| `--cpus` | `0` | vCPUs; with --memory-mib must name a billable shape (required with --cloud) |
+| `--cpus` | `0` | vCPUs; with --memory-mib must name a billable shape (with --cloud, required unless --type is set) |
 | `--description` |  | Optional template description (--cloud only) |
-| `--memory-mib` | `0` | Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (required with --cloud) |
+| `--memory-mib` | `0` | Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (with --cloud, required unless --type is set) |
+| `--type` |  | Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory-mib) |
 
 ## Global options
 
@@ -59,6 +62,9 @@ sbx template load C:\Users\me\myimage.tar       # Windows
 sbx run --pull never -t myimage:v1.0 claude
 
 # Cloud: upload a tar as a cloud-managed template (disk capture, faster load)
+sbx --cloud template load /tmp/myimage.tar my-template --type small
+
+# Cloud: the same shape, sized explicitly
 sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096
 
 # Cloud: capture memory + disk + microVM checkpoint for sub-second resume

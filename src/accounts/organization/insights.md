@@ -26,6 +26,7 @@ use.
 To use Insights, you must meet the following requirements:
 
 - A Docker Business subscription
+- An organization owner or company owner role
 - Administrators must
   [enforce sign-in](/desktop/enterprise/enforce-sign-in/)
   for users

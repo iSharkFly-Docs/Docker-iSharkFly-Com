@@ -63,12 +63,9 @@ simplifies the model management experience.
 ## Sandbox kits
 
 [Sandbox kits](https://hub.docker.com/search?type=sbx_kit) package what an AI
-coding agent needs to run in a [Docker Sandbox](/ai/sandboxes/):
+coding agent needs to run in a [Docker Sandbox](/sandboxes/):
 its image, tools, credentials, network rules, and startup commands.
 
-Follow the publisher's instructions for the kit's schema version and role.
-A kit that defines a complete environment is the main reference passed to
-`sbx run`. Add mixins with `--kit`. Components in one sandbox must use
-compatible kit formats. See [Kits](/ai/sandboxes/customize/) for
-the v3 model and [Kits v2](/ai/sandboxes/customize/kits-v2) for
-kits used with built-in agents.
+Pass a workload to `sbx run` and add mixins with `--kit`. Built-in agents
+such as `claude` and `codex` use v3 workloads and accept only v3 mixins. See
+[Kits](/sandboxes/kits/) for details.

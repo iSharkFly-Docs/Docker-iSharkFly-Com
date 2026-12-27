@@ -18,6 +18,7 @@ shared between Docker and you as a user.
 ## Learn more about Docker Hardened Images
 
 - [What are hardened images and why use them?](/dhi/explore/what): Learn what a hardened image is, how Docker Hardened Images are built, what sets them apart from typical base and application images, and why you should use them.
+- [Hardened system packages](/dhi/explore/hardened-packages): Learn how Docker builds system packages from source, applies security fixes, and provides verifiable build provenance.
 - [Build process](/dhi/explore/build-process): Learn how Docker builds, tests, and maintains Docker Hardened Images through an automated, security-focused pipeline.
 - [Image types](/dhi/explore/available): Learn about the different image types, distributions, and variants offered in the Docker Hardened Images catalog.
 - [Scanner integrations](/dhi/explore/scanner-integrations): Discover which vulnerability scanners integrate with Docker Hardened Images and support open standards like OpenVEX.

@@ -108,7 +108,7 @@ $ sbx rm my-sandbox
 
 不带参数运行 `sbx` 打开交互式仪表板：所有沙盒的实时视图，您可以在一个地方连接代理、打开 shell 和管理网络规则。
 
-![显示沙盒状态、资源使用和网络治理控制的交互式仪表板。](/assets/ai/sandboxes/images/sbx-dashboard.png)
+![显示沙盒状态、资源使用和网络治理控制的交互式仪表板。](/assets/sandboxes-cli/images/sbx-dashboard.png)
 
 然后探索：
 

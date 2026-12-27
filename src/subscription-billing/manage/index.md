@@ -46,7 +46,7 @@ has a verified email address.
 by period, product, and meter, and export a CSV.
 
 Plans that report usage appear here, including Docker Build Cloud minutes,
-Testcontainers Cloud minutes, and Docker Agentic Platform compute. With no
+Testcontainers Cloud minutes, and Docker Sandboxes compute. With no
 usage-based plan, the page shows **No usage-based products**. See
 [Plans](/subscription-billing/plans/#choose-a-plan)
 for which plans are metered.

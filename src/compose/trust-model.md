@@ -21,7 +21,7 @@ Evaluating trust means asking: Who authored this file? Has it changed since you 
 
 A Compose application can be assembled from multiple sources. The
 [`include`](/reference/compose-file/include) directive imports entire Compose
-files, while [`extends`](/reference/compose-file/services#extends) inherits
+files, while [`extends`](/reference/compose-file/workload-spec#extends) inherits
 configuration from a specific service in another file. Both support remote
 references and can be chained:
 
@@ -135,5 +135,5 @@ Treat any update to a pinned digest as a code change. Make sure you review the n
 - [OCI artifact applications](/compose/how-tos/oci-artifact)
 - [Use Compose in production](/compose/how-tos/production)
 - [`include` reference](/reference/compose-file/include)
-- [`extends` reference](/reference/compose-file/services#extends)
+- [`extends` reference](/reference/compose-file/workload-spec#extends)
 - [Manage secrets in Compose](/compose/how-tos/use-secrets)

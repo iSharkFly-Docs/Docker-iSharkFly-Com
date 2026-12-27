@@ -11,10 +11,10 @@ Each tool serves a different purpose.
 
 ## Which tool do I need?
 
-- [Docker Sandboxes](/ai/sandboxes/): Run coding agents in isolated environments with the `sbx` CLI.
-- [Sandboxes API and SDK](/ai/sandboxes-api/): Create and manage cloud sandboxes from your applications.
-- [AI governance](/ai/governance/): Control sandbox access and audit actions with `sbx policy` and Docker Home.
-- [Docker Agentic Platform](/agentic-platform/): Run agents in cloud sandboxes through an experimental web Console.
+- [Docker Sandboxes](/sandboxes/): Run coding agents in isolation on your computer or in the cloud.
+- [Sandboxes API and SDK](/sandboxes-api/): Create and manage local and cloud sandboxes from your applications.
+- [AI governance](/ai-governance/): Control sandbox access and audit actions with `sbx policy` and Docker Home.
+- [Docker Sandboxes web console](/sandboxes-web/): Launch a cloud sandbox and work with your agent in the browser.
 - [Gordon](/ai/gordon/): Get AI help with Docker tasks in Docker Desktop or with `docker ai`.
 - [Model Runner](/ai/model-runner/): Run AI models locally with an OpenAI-compatible API and `docker model`.
 - [MCP Catalog and Toolkit](/ai/mcp-catalog-and-toolkit/): Connect AI tools to external services through MCP and `docker mcp`.
@@ -39,16 +39,16 @@ Docker Sandboxes. Browse the [Docker Skills
 catalog](https://github.com/docker/skills#readme) for current guidance.
 
 Docker Sandboxes provides isolated environments for running coding agents
-[locally](/ai/sandboxes/get-started) or
-[in the cloud](/ai/sandboxes/cloud/). Sandboxes is the isolation layer;
-the agents themselves are separate tools. Agent configuration and supported
+[locally](/sandboxes-cli/get-started) or
+[in the cloud](/sandboxes-cli/cloud/). For a supported coding agent,
+use your own model provider or [Docker AI Models](/sandboxes/models)
+with your Docker account's prepaid inference balance. Agent configuration and supported
 features differ between local and cloud sandboxes.
 
-Docker Agentic Platform is an experimental service for running agents in
-Docker-managed cloud sandboxes. Its web Console provides kit selection,
-credentials, network policies, MCP tools, and sandbox lifecycle controls.
-[Activate a subscription](/agentic-platform/signup) to use cloud compute,
-billed on a pay-as-you-go basis.
+In the [Docker Sandboxes web console](/sandboxes-web/),
+you can launch a cloud sandbox, configure its tools and network access, and
+work in its terminal. The same [Docker Sandboxes plan](/sandboxes-web/signup#choose-a-plan)
+covers cloud compute and Docker inference in the CLI and the web console.
 
 **Model Runner** lets you run LLMs locally. Other tools like Docker Agent can
 use Model Runner as a model provider.

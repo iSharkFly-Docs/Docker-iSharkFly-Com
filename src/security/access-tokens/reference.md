@@ -49,7 +49,7 @@ Cloud Sandboxes access is separate from the repository permission.
 - `sandbox:use`: The scope a PAT needs to authenticate to Cloud
   Sandboxes. Selecting **Allow Cloud Sandboxes access** adds this
   scope to the token. See
-  [Cloud Sandboxes authentication](/ai/sandboxes-api/authentication).
+  [Cloud Sandboxes authentication](/sandboxes-api/authentication).
 
 ## Organization access token scopes
 

@@ -66,8 +66,9 @@ Existing sandboxes keep their original environment; drop these flags to
 reattach, or pass --new (with an unused --name, if you set one) to create a
 sandbox with the new values.
 
-Sizing comes from --cpus and --memory and must land on a billable shape; without
-them a cloud sandbox gets 2 CPUs and 4 GiB. A template named with -t / --template
+When creating a sandbox, use --type included for the allocation provided by your
+account, or select a paid shape by name. An existing sandbox keeps its original
+type. A template named with -t / --template
 must already exist in the cloud registry; the CLI does not upload it. See
 https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
 
@@ -83,7 +84,7 @@ https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
 | `--detach-keys` |  | Override the detach gesture that leaves the session running (Docker-style, e.g. "ctrl-\", "ctrl-x,ctrl-d"). Default: Ctrl-\. Use this when the default collides with an agent's keymap (cloud only). |
 | `-e`, `--env` |  | Set an environment variable in the sandbox (can be repeated): KEY=VALUE, or a bare KEY to take the value from the current environment. Applies to the agent session, so it takes effect on a re-attach too; also baked into the sandbox when this run creates it |
 | `--env-file` |  | Read environment variables from a file (can be repeated). --env wins over any file; a later file wins over an earlier one. Applies to the agent session, so it takes effect on a re-attach too; also baked into the sandbox when this run creates it |
-| `--image-ref` |  | OCI image reference for inline-mode cloud create (mutually exclusive with --template; requires --cpus and --memory) |
+| `--image-ref` |  | OCI image reference for a cloud sandbox; use --type or both --cpus and --memory (cannot be combined with --template) |
 | `--kit` |  | **experimental** Additional kit reference (must be a mixin; directory, ZIP, git, or OCI). Can be specified multiple times |
 | `--kit-arg` |  | **experimental** Value for an argument the kit declares, as name=value for every kit or kit.name=value for one (can be repeated) |
 | `--kit-args-file` |  | **experimental** File of name=value kit arguments, one per line (can be repeated); --kit-arg overrides |
@@ -102,6 +103,7 @@ https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
 | `--static-mcp` |  | MCP server names that form the sandbox's fixed (static) MCP set. Accepts a comma-separated list (--static-mcp notion,atlassian), repeated flags (--static-mcp notion --static-mcp atlassian), or a mix; all forms accumulate into the same set. Use none for a static set with no servers, local sandboxes only. The set is chosen once at creation time and cannot be changed when re-attaching to an existing sandbox. Local sandboxes take names registered with 'sbx mcp add'. Cloud sandboxes resolve names on the cloud MCP gateway. |
 | `-t`, `--template` |  | Container image to use for the sandbox (default: agent-specific image) |
 | `--ttl` |  | Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side) |
+| `--type` |  | Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; only applies when creating a sandbox; cannot be combined with --cpus or --memory) |
 | `-v`, `--volume` |  | **experimental** Attach an existing persistent volume, NAME:MOUNTPATH (cloud only, experimental; repeatable) |
 | `-w`, `--workdir` |  | Directory to start the agent session in: absolute, or relative to the sandbox workspace. Applies to this session only, so it works on a re-attach too |
 

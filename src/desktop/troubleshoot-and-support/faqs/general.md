@@ -5,13 +5,13 @@ description: Frequently asked Docker Desktop questions for all platforms
 
 # General FAQs for Desktop
 
-### Can I use Docker Desktop offline?
-
 Yes, you can use Docker Desktop offline. However, you
 cannot access features that require an active internet
 connection. Additionally, any functionality that requires you to sign in won't work while using Docker Desktop offline or in air-gapped environments.
 
-### How do I connect to the remote Docker Engine API?
+
+
+
 
 To connect to the remote Engine API, you might need to provide the location of the Engine API for Docker clients and development tools.
 
@@ -32,7 +32,9 @@ Docker Desktop Windows users can connect to the Docker Engine through a **named 
 
 For details, see [Docker Engine API](/reference/api/engine/).
 
-### How do I connect from a container to a service on the host?
+
+
+
 
 The host has a changing IP address, or none if you have no network access.
 It is recommend that you connect to the special DNS name `host.docker.internal`,
@@ -40,11 +42,15 @@ which resolves to the internal IP address used by the host.
 
 For more information and examples, see [how to connect from a container to a service on the host](/desktop/features/networking/#connect-a-container-to-a-service-on-the-host).
 
-### Can I pass through a USB device to a container?
+
+
+
 
 Docker Desktop does not support direct USB device passthrough. However, you can use USB over IP to connect common USB devices to the Docker Desktop VM and in turn be forwarded to a container. For more details, see [Using USB/IP with Docker Desktop](/desktop/features/usbip).
 
-### How do I verify Docker Desktop is using a proxy server ?
+
+
+
 
 To verify, look at the most recent events logged in `httpproxy.log`. This is located at `~/Library/Containers/com.docker.docker/Data/log/host` on macOS or `%LOCALAPPDATA%/Docker/log/host/` on Windows. 
 
@@ -85,7 +91,9 @@ The following shows a few examples of what you can expect to see:
    CONNECT desktop.docker.com:443: host connecting via static system HTTPS proxy http://172.211.16.3:3128
    ```
 
-### Why is Kubernetes stuck on "Starting" behind a corporate proxy?
+
+
+
 
 If your machine sets the `HTTP_PROXY` or `HTTPS_PROXY` environment variables,
 and `NO_PROXY` doesn't include `kubernetes.docker.internal`, requests to the
@@ -123,7 +131,9 @@ include your existing entries in the list:
 [Environment]::SetEnvironmentVariable('NO_PROXY','localhost,127.0.0.1,.example.com,kubernetes.docker.internal,.docker.internal','User')
 ```
 
-### How do I run Docker Desktop without administrator privileges?
+
+
+
 
 Docker Desktop requires administrator privileges only for installation. Once installed, administrator privileges are not needed to run it. However, for non-admin users to run Docker Desktop, it must be installed using a specific installer flag and meet certain prerequisites, which vary by platform.
 

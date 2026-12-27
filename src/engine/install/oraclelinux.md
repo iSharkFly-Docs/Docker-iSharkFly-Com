@@ -116,8 +116,8 @@ $ sudo dnf config-manager --add-repo https://download.docker.com/linux/oracle/do
    ```console
    $ dnf list docker-ce --showduplicates | sort -r
 
+   docker-ce.x86_64    3:29.10.2-1.el9    docker-ce-stable
    docker-ce.x86_64    3:29.10.1-1.el9    docker-ce-stable
-   docker-ce.x86_64    3:29.10.0-1.el9    docker-ce-stable
    <...>
    ```
 
@@ -126,7 +126,7 @@ $ sudo dnf config-manager --add-repo https://download.docker.com/linux/oracle/do
 
    Install a specific version by its fully qualified package name, which is
    the package name (`docker-ce`) plus the version string (2nd column),
-   separated by a hyphen (`-`). For example, `docker-ce-3:29.10.1-1.el9`.
+   separated by a hyphen (`-`). For example, `docker-ce-3:29.10.2-1.el9`.
 
    Replace `<VERSION_STRING>` with the desired version and then run the following
    command to install:

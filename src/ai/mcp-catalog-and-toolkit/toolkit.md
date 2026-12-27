@@ -7,10 +7,9 @@ description: Use the MCP Toolkit to set up MCP servers and MCP clients.
 
 > **Availability:** Beta
 
-> [!NOTE]
-> This page describes the MCP Toolkit interface in Docker Desktop 4.62 and
-> later. Earlier versions have a different UI. Upgrade to follow these
-> instructions exactly.
+> [!IMPORTANT]
+>
+> MCP Toolkit is only available in the classic UI.
 
 The Docker MCP Toolkit is a management interface integrated into Docker Desktop
 that lets you set up, manage, and run containerized MCP servers in profiles and

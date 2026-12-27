@@ -14,7 +14,7 @@ outline:
 
 要导航到**故障排除**，可以：
 
-- 选择 Docker 菜单 Docker menu ![whale menu](/assets/desktop/images/whale-x.svg)，然后选择**故障排除**。
+- 选择 Docker 菜单，然后选择**故障排除**。
 - 选择 Docker Desktop 仪表板右上角附近的**问号**图标。
 
 **故障排除**菜单包含以下选项：

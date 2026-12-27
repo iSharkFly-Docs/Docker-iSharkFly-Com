@@ -5,8 +5,6 @@ description: How to use Docker Compose's include top-level element
 
 # Include
 
-> **Requires:** Docker Compose [2.20.3](https://github.com/docker/compose/releases/tag/v2.20.3) and later
-
 With `include`, you can incorporate a separate `compose.yaml` file directly in your current `compose.yaml` file. This makes it easy to modularize complex applications into sub-Compose files, which in turn enables application configurations to be made simpler and more explicit.
 
 The [`include` top-level element](/reference/compose-file/include) helps to reflect the engineering team responsible for the code directly in the config file's organization. It also solves the relative path problem that [`extends`](/compose/how-tos/multiple-compose-files/extends) and [merge](/compose/how-tos/multiple-compose-files/merge) present. 

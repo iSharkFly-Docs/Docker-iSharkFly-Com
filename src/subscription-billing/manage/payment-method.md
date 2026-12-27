@@ -1,10 +1,10 @@
 ---
-title: Add or update a payment method
+title: Add or replace a payment method
 description: Manage cards, US bank accounts, and Stripe Link in Docker Home, and
   choose pay by invoice when you subscribe an organization to an annual plan.
 ---
 
-# Add or update a payment method
+# Add or replace a payment method
 
 Docker supports several payment methods for paid individual accounts and
 organizations. This page describes supported payment types, how to manage
@@ -13,7 +13,7 @@ by invoice.
 
 ## Supported payment types
 
-You can add or update a payment method at any time. All charges are in United
+You can add or replace a payment method at any time. All charges are in United
 States dollars (USD). Docker supports the following payment methods:
 
 | Category      | Payment type                                                            |
@@ -33,8 +33,8 @@ example:
 
 ## Manage payment method
 
-Paid individual accounts and organizations follow the same procedures to add,
-update, or remove payment methods.
+Paid individual accounts and organizations follow the same procedures to
+add or replace payment methods.
 
 ### Add payment method
 
@@ -44,9 +44,9 @@ new payment method, you set it as the default.
 1. Sign in to [Docker Home](https://app.docker.com/).
 1. Select your username for an individual account, or select your organization
    name for an organization.
-1. Select **Billing** to go to the billing portal, then **Change** in the
-   **Payment method** tile.
-1. From the **Change payment method** modal, choose to add a card, a US bank
+1. Select **Billing** to go to the billing portal, then select **Change**
+   under **Payment method**.
+1. From the **Change payment method** dialog, choose to add a card, a US bank
    account, or a Stripe Link payment.
    - To pay with a card, enter your card information.
    - To pay with a US bank account, verify your **Email** and **Full name**.
@@ -59,29 +59,15 @@ new payment method, you set it as the default.
 
 ### Change default payment method
 
-After adding one or more payment methods, you can set one as a default
-method.
+Your account always has a default payment method. To stop using one, switch
+to a saved payment method or add a new one.
 
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal, then select
-   **Change** next to your current default method.
-1. Choose the payment method you want to set as default.
-1. Verify your information, then select **Save as default**.
+1. From **Billing**, select **Change** under **Payment method**.
+1. In the **Change payment method** dialog, select a saved payment method
+   or enter a new one.
+1. Select **Save as default**.
 
-### Remove payment method
-
-You can only remove secondary payment methods. To remove a secondary payment
-method:
-
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal.
-1. Select the **Actions** menu next to the payment method you want to remove,
-   then select **Remove**.
-1. Verify your billing details, then select **Save as default**.
-
-To remove your default payment method, first set a different payment method
-as default, or
-[downgrade to a free subscription](/subscription-billing/plans/docker#cancel-a-docker-plan).
+Docker charges your default payment method for future renewals.
 
 ## Pay by invoice
 
@@ -111,7 +97,7 @@ You can verify your bank account with instant verification for supported
 banks. You must sign in to your US bank account when adding your bank as a
 payment method:
 
-1. From **Billing**, go to the **Payment method** tile and select **Change**.
+1. From **Billing**, select **Change** under **Payment method**.
 1. Choose **US bank account** as your payment method.
 1. Verify your **Email** and **Full name**.
 1. Search for your bank, then select it to initiate the sign-in flow.

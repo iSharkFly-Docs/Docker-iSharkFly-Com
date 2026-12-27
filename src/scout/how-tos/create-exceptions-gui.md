@@ -84,6 +84,10 @@ in the Docker Scout Dashboard.
 
 <TabItem value="Docker Desktop">
 
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+
 1. Open the **Images** view in Docker Desktop.
 2. Open the **Hub** tab.
 3. Select the image tag that contains the vulnerability you want to create an

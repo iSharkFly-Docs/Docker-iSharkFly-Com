@@ -5,8 +5,6 @@ description: Frequently asked questions for Docker Desktop for Linux
 
 # FAQs for Docker Desktop for Linux
 
-### Why does Docker Desktop for Linux run a VM?
-
 Docker Desktop for Linux runs a Virtual Machine (VM) for the following reasons:
 
 1. To ensure that Docker Desktop provides a consistent experience across platforms.
@@ -32,7 +30,9 @@ Docker Desktop for Linux runs a Virtual Machine (VM) for the following reasons:
 
    As such, the default memory available to the VM in Docker Desktop for Linux is adjusted. You can tweak this setting to your specific needs by using the **Memory** slider within the **Settings** > **Resources** tab of Docker Desktop.
 
-### How do I enable file sharing?
+
+
+
 
 Docker Desktop for Linux uses [VirtioFS](https://virtio-fs.gitlab.io/) as the
 default mechanism to enable file sharing between the host
@@ -41,7 +41,9 @@ cache-based alternative for bind-mount-heavy workloads like PHP/JS
 projects, is also available on Linux with a Pro, Team, or Business
 subscription. For more details, see [File sharing](/desktop/settings-and-maintenance/settings#file-sharing)/desktop/settings-and-maintenance/settings/#file-sharing.
 
-### How do I use Docker SDKs with Docker Desktop for Linux?
+
+
+
 
 Docker Desktop for Linux uses a per-user socket located at `~/.docker/desktop/docker.sock` instead of the system-wide `/var/run/docker.sock`. The Docker CLI handles this automatically through the `desktop-linux` context, but Docker SDKs and other tools that connect directly to the Docker daemon also need the `DOCKER_HOST` environment variable set.
 
@@ -69,15 +71,17 @@ To make this permanent, add the export command to your shell profile (`~/.bashrc
 echo 'export DOCKER_HOST=unix://$HOME/.docker/desktop/docker.sock' >> ~/.bashrc
 ```
 
-### Where does Docker Desktop store Linux containers?
+
+
+
 
 Docker Desktop stores Linux containers and images in a single, large "disk image" file in the Linux filesystem. This is different from Docker on Linux, which usually stores containers and images in the `/var/lib/docker` directory on the host's filesystem.
 
 #### Where is the disk image file?
 
-To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **Advanced** from the **Resources** tab.
+To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **VM resources**.
 
-The **Advanced** tab displays the location of the disk image. It also displays the maximum size of the disk image and the actual space the disk image is consuming. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
+The maximum size of the disk image and the actual space the disk image is consuming is also shown. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
 
 ##### What if the file is too large?
 
@@ -91,7 +95,7 @@ If the disk image file is too large, you can:
 
 To move the disk image file to a different location:
 
-1. Select **Settings** then **Advanced** from the **Resources** tab.
+1. Select **Settings** then **VM resources**.
 
 2. In the **Disk image location** section, select **Browse** and choose a new location for the disk image.
 
@@ -154,7 +158,7 @@ In this example, the actual size of the disk is `2333548` KB, whereas the maximu
 
 To reduce the maximum size of the disk image file:
 
-1. From Docker Desktop Dashboard select **Settings** then **Advanced** from the **Resources** tab.
+1. From Docker Desktop Dashboard select **Settings** then **VM resources**.
 
 2. The **Disk image size** section contains a slider that allows you to change the maximum size of the disk image. Adjust the slider to set a lower limit.
 

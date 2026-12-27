@@ -11,10 +11,10 @@ The API returns cloud-delivered governance records in reverse chronological
 order. Use filters to investigate policy decisions, principals, resources,
 sessions, and agents. Results use cursor-based pagination.
 
-Send an Organization Access Token (OAT) with the **View audit logs**
-permission as the bearer token. Personal Access Tokens (PATs) and Docker
-account session tokens aren't supported. The organization in the request
-path must match the organization associated with the OAT.
+Exchange an organization access token (OAT) with the **View audit logs**
+permission for a short-lived JWT. Use the JWT as the bearer token. The
+organization in the request path must match the organization associated
+with the OAT.
 
 An AI Governance subscription and Docker Cloud audit delivery are required.
 

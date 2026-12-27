@@ -109,9 +109,6 @@ description: 了解如何使用 Docker Desktop 中的构建视图
 
 3. 导航到**构建结果**部分，打开操作菜单并选择**下载为 Jaeger 格式**。
 
-   <video controls>
-     <source src="/assets/static/assets/video/build-jaeger-export.mp4" type="video/mp4" />
-   </video>
 
 4. 在浏览器中访问 <http://localhost:16686> 打开 Jaeger UI。
 

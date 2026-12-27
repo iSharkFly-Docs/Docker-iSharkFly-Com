@@ -121,7 +121,7 @@ $ sbx skills add docker/skills
 ```
 
 For shared-store management, mounting behavior, and host imports, see
-[Share agent skills](/ai/sandboxes/workflows/agent-skills).
+[Share agent skills](/sandboxes-cli/workflows/agent-skills).
 
 ## Docker Agent {#docker-agent}
 

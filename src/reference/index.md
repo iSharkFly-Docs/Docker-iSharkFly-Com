@@ -8,7 +8,7 @@ description: Find reference documentation for the Docker platform’s various
 
 - [Dockerfile reference](/reference/dockerfile)
 - [Registry API](https://docs.docker.com/reference/api/registry)
-- [DVP Data API](https://docs.docker.com/reference/api/dvp)
+- [Docker Verified Publishers API](https://docs.docker.com/reference/api/dvp)
 - [Docker Engine API](/reference/api/engine/)
 - [docker compose](/reference/cli/docker/compose/)
 - [docker](/reference/cli/docker/)
@@ -27,3 +27,4 @@ description: Find reference documentation for the Docker platform’s various
 - [Docker AI Governance Audit Logs API](https://docs.docker.com/reference/api/ai-governance-audit-logs)
 - [Compose file reference](/reference/compose-file/)
 - [docker model](/reference/cli/docker/model/)
+- [Post-quantum key exchange](/reference/post-quantum-cryptography)

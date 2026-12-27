@@ -5,8 +5,6 @@ description: Frequently asked questions for Docker Desktop for Mac
 
 # FAQs for Docker Desktop for Mac
 
-### What is HyperKit?
-
 HyperKit is a legacy hypervisor built on top of Hypervisor.framework in macOS.
 Previous versions of Docker Desktop for Mac used HyperKit to run the Linux VM.
 
@@ -14,21 +12,25 @@ Current versions of Docker Desktop use the Apple Virtualization framework by
 default. HyperKit is retained here as historical context for older
 configurations.
 
-### What is the benefit of HyperKit?
+
+
+
 
 When HyperKit was the default hypervisor, it provided a lightweight
 virtualization layer customized for Docker workloads and eliminated the need
 for third-party VM products such as Oracle VirtualBox or VMware Fusion.
 
-### Where does Docker Desktop store Linux containers and images? 
+
+
+
 
 Docker Desktop stores Linux containers and images in a single, large "disk image" file in the Mac filesystem. This is different from Docker on Linux, which usually stores containers and images in the `/var/lib/docker` directory.
 
 #### Where is the disk image file?
 
-To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **Advanced** from the **Resources** tab.
+To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **VM resources**.
 
-The **Advanced** tab displays the location of the disk image. It also displays the maximum size of the disk image and the actual space the disk image is consuming. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
+The maximum size of the disk image and the actual space the disk image is consuming is also displayed. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
 
 #### What if the file is too big?
 
@@ -42,7 +44,7 @@ If the disk image file is too big, you can:
 
 To move the disk image file to a different location:
 
-1. Select **Settings** then  **Advanced** from the **Resources** tab.
+1. Select **Settings** then **VM resources**.
 
 2. In the **Disk image location** section, select **Browse** and choose a new location for the disk image.
 
@@ -103,7 +105,7 @@ In this example, the actual size of the disk is `2333548` KB, whereas the maximu
 
 To reduce the maximum size of the disk image file:
 
-1. Select **Settings** then  **Advanced** from the **Resources** tab.
+1. Select **Settings** then **VM resources**.
 
 2. The **Disk image size** section contains a slider that allows you to change the maximum size of the disk image. Adjust the slider to set a lower limit.
 
@@ -111,7 +113,9 @@ To reduce the maximum size of the disk image file:
 
 When you reduce the maximum size, the current disk image file is deleted, and therefore, all containers and images are lost.
 
-### How do I add TLS certificates?
+
+
+
 
 You can add trusted Certificate Authorities (CAs) (used to verify registry
 server certificates) and client certificates (used to authenticate to

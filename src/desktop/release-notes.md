@@ -18,6 +18,98 @@ Docker Desktop versions older than 6 months from the latest release are not avai
 
 For more frequently asked questions, see the [FAQs](/desktop/troubleshoot-and-support/faqs/releases).
 
+
+## 4.103.0
+
+*2026-12-15*
+
+Download Docker Desktop:
+
+- [Windows](https://desktop.docker.com/win/main/amd64/249122/Docker%20Desktop%20Installer.exe)
+- [Windows ARM Early Access](https://desktop.docker.com/win/main/arm64/249122/Docker%20Desktop%20Installer.exe)
+- [Mac (Apple chip)](https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg)
+- [Mac (Intel chip)](https://desktop.docker.com/mac/main/amd64/249122/Docker.dmg)
+- [Linux (Debian)](https://desktop.docker.com/linux/main/amd64/249122/docker-desktop-amd64.deb)
+- [Linux (RPM)](https://desktop.docker.com/linux/main/amd64/249122/docker-desktop-x86_64.rpm)
+- [Linux (Arch)](https://desktop.docker.com/linux/main/amd64/249122/docker-desktop-x86_64.pkg.tar.zst)
+
+### New {#41030-new}
+
+- Docker Desktop has a fresh new look with a refreshed interface that brings a cleaner, more modern feel to your development experience.
+
+### Updates {#41030-updates}
+
+- Docker Offload `v0.8.10`
+- Docker Agent `v1.170.0`
+- Docker Model Runner `v1.2.11`
+- [Credential helpers v0.9.14](https://github.com/docker/docker-credential-helpers/releases/tag/v0.9.14)
+- [Docker Engine v29.10.2](/engine/release-notes/29#29102)
+
+### Bug fixes and enhancements {#41030-bug-fixes-and-enhancements}
+
+#### For all platforms {#41030-for-all-platforms}
+
+- Fixed proxy settings, that are locked by an administrator in the Admin Console, being incorrectly displayed as editable in **Settings**.
+- Fixed the support form link to redirect users to `app.docker.com/support/desktop` instead of the deprecated `hub.docker.com` URL.
+- Removed the Diffusers inference backend in Docker Model Runner.
+- Fixed an issue where sandboxing tools such as bubblewrap, used by Claude Code's sandbox, couldn't mount `/proc` inside containers with Enhanced Container Isolation enabled.
+- Fixed high CPU usage and battery drain when a Docker Offload cloud sandbox failed.
+
+#### For Mac {#41030-for-mac}
+
+- Fixed a bug where publishing the same privileged port (below `1024`) on several loopback IPs failed with **address already in use**. Fixes [docker/desktop-feedback#817](https://github.com/docker/desktop-feedback/issues/817).
+
+#### For Windows {#41030-for-windows}
+
+- Reduced the memory the Windows installer uses while unpacking, which could make silent installs fail with exit code 2 in memory-restricted deployment environments.
+- Fixed the **WSL is unresponsive** dialog on Windows to provide clearer recovery instructions, including when to select **Restart** and how to use `wsl --shutdown`.
+- Added a **Share anonymous installer usage data** option to the EXE installer and a `--disable-analytics` command line flag. In-app updates also pass it when analytics is disabled in the app.
+
+### Security
+
+- Fixed [CVE-2026-152995](https://www.cve.org/cverecord?id=CVE-2026-152995), where sensitive VM device nodes under `/dev` were world-accessible to unprivileged container processes with Enhanced Container Isolation enabled.
+
+## 4.102.0
+
+*2026-12-07*
+
+Download Docker Desktop:
+
+- [Windows](https://desktop.docker.com/win/main/amd64/247973/Docker%20Desktop%20Installer.exe)
+- [Windows ARM Early Access](https://desktop.docker.com/win/main/arm64/247973/Docker%20Desktop%20Installer.exe)
+- [Mac (Apple chip)](https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg)
+- [Mac (Intel chip)](https://desktop.docker.com/mac/main/amd64/247973/Docker.dmg)
+- [Linux (Debian)](https://desktop.docker.com/linux/main/amd64/247973/docker-desktop-amd64.deb)
+- [Linux (RPM)](https://desktop.docker.com/linux/main/amd64/247973/docker-desktop-x86_64.rpm)
+- [Linux (Arch)](https://desktop.docker.com/linux/main/amd64/247973/docker-desktop-x86_64.pkg.tar.zst)
+
+### Updates {#41020-updates}
+
+- Docker Offload `v0.7.88`
+- Docker Agent `v1.167.0`
+- Docker Hardened Images CLI (`dhictl`) `v1.0.0`
+- Docker pass `v0.4.0`
+- Docker Desktop Build `v0.41.0`
+- [NVIDIA Container Toolkit `v1.20.2`](https://github.com/NVIDIA/nvidia-container-toolkit/releases/tag/v1.20.2)
+- Docker Model Runner `v1.2.10`
+- The following Kubernetes image has been updated to bring in latest security fixes. New tag listed below:
+   - `docker/desktop-cloud-provider-kind:v0.9.1`
+
+### Bug fixes and enhancements {#41020-bug-fixes-and-enhancements}
+
+#### For all platforms {#41020-for-all-platforms}
+
+- Fixed an issue where images attached to a message in Gordon could not be viewed in full.
+- `docker swarm init` now rejects default address pools that overlap Docker Desktop's internal network.
+- The `llama.cpp` runtime flags `--mmap`, `--no-mmap`, `--mlock`, `--direct-io` and `--no-direct-io` in Docker Model Runner are replaced by `--load-mode`.
+- Fixed missing and incorrect step classifications in the build timing and cache charts.
+- Fixed an issue where the backend log was missing after upgrading Docker Desktop to 4.98.0.
+
+#### For Windows {#41020-for-windows}
+
+- Fixed pinned Docker Desktop shortcuts being left behind in the taskbar after an uninstall.
+- Improved the error shown when WSL fails to create its virtual machine with an I/O device error.
+
 ## 4.101.0
 
 *2026-11-30*
@@ -1337,7 +1429,7 @@ Download Docker Desktop:
 
 #### For all platforms
 
-- The experimental `docker sandbox` plugin has been removed. Migrate to [`docker sbx`](/ai/sandboxes/).
+- The experimental `docker sandbox` plugin has been removed. Migrate to [`docker sbx`](/sandboxes-cli/).
 - Fixed an issue where running out of disk space showed a generic error dialog instead of a clear **Disk full** message prompting users to free up space and restart.
 - Fixed an issue where using `docker -c desktop-linux` while a cloud context was active would silently route commands to the cloud engine instead of the local desktop Linux engine.
 - Fixed a bug where the backend would incorrectly report a stopped VM as running after an idle shutdown, especially when Enhanced Container Isolation was enabled.
@@ -2193,7 +2285,7 @@ Download Docker Desktop:
 
 ### New
 
-- A new version of [Docker Sandboxes](/ai/sandboxes/) is now available on Docker Desktop. It provides a secure, isolated, microVM-based environment for running coding agents.
+- A new version of [Docker Sandboxes](/sandboxes/) is now available on Docker Desktop. It provides a secure, isolated, microVM-based environment for running coding agents.
 
 ### Updates
 
