@@ -212,7 +212,7 @@ Docker Desktop 在安装后不会自动启动。要启动 Docker Desktop:
 
 1. 搜索 Docker，并在搜索结果中选择 **Docker Desktop**。
 
-2. Docker 菜单 (![whale menu](/assets/desktop/setup/install/images/whale-x.svg)) 显示 Docker 订阅服务协议。
+2. Docker 菜单显示 Docker 订阅服务协议。
 
    以下是关键点的摘要:
 

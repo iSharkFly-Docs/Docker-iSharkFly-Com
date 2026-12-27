@@ -9,7 +9,7 @@ description: 了解和更改 Docker Desktop 的设置
 
 要打开**设置**,可以:
 
-- 选择 Docker 菜单 ![whale menu](/assets/desktop/images/whale-x.svg),然后选择**设置**
+- 选择 Docker 菜单，然后选择**设置**
 - 从 Docker Desktop 仪表板选择**设置**图标。
 
 您还可以在以下位置找到 `settings-store.json` 文件:
